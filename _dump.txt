@@ -1,0 +1,1786 @@
+--- about.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#e3e2e0",
+                        "on-background": "#1b1c1b",
+                        "primary-container": "#002147",
+                        "on-primary-fixed": "#001b3d",
+                        "surface": "#faf9f7",
+                        "on-secondary-fixed-variant": "#474836",
+                        "error": "#ba1a1a",
+                        "primary": "#000a1e",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#aec7f6",
+                        "background": "#faf9f7",
+                        "surface-container-high": "#e9e8e6",
+                        "outline": "#74777f",
+                        "on-surface-variant": "#44474e",
+                        "secondary-fixed": "#e4e4cc",
+                        "surface-container-low": "#f5f3f1",
+                        "surface-container-highest": "#e3e2e0",
+                        "on-tertiary-container": "#799151",
+                        "surface-tint": "#465f88",
+                        "tertiary-container": "#182600",
+                        "surface-dim": "#dbdad8",
+                        "primary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed-variant": "#394d14",
+                        "tertiary": "#060d00",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#131f00",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#708ab5",
+                        "inverse-surface": "#303130",
+                        "secondary-container": "#e1e1c9",
+                        "tertiary-fixed-dim": "#b6d088",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "secondary": "#5e604d",
+                        "on-secondary-container": "#636451",
+                        "surface-container": "#efeeec",
+                        "on-surface": "#1b1c1b",
+                        "inverse-on-surface": "#f2f0ee",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#d2eca2",
+                        "primary-fixed-dim": "#aec7f6",
+                        "outline-variant": "#c4c6cf",
+                        "surface-bright": "#faf9f7",
+                        "on-error": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 10px 30px rgba(0, 33, 71, 0.04), 0 4px 8px rgba(0, 33, 71, 0.02);
+        }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="is-active" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="is-active" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+<!-- Top Navigation Bar -->
+
+<main class="pt-24">
+<!-- Banner with Breadcrumbs -->
+<section class="relative h-[614px] flex items-center overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/20 z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Close-up of fine luxury threads on an industrial loom with soft dramatic lighting and shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQx6xmshsLqJBmYbnMA_SEKW32XR_ZjWbR19O-o8ptbGycnPuSjsN8YARxf1fsp-mf-st76HxJ2OWgk2At1z8PTzaG4Lk_J71TvkS0YkRQYFvl9SdJ4nsm9nLUwacFgUCnqxh0ClDg3Jlt6_qbvinsh8aCVJORREShMUSD7dYmr0chaMEvnNhbqr6lP6sSsIpfi1rkH1pwYk1_N_9HMGcNOYZl1cIDwNSbLK8td8-1-jY0Qf3kSZgRMx5tKBT_HFdNohXTPaCEX4c"/>
+<div class="relative z-20 max-w-7xl mx-auto px-8 w-full">
+<nav class="mb-6 flex items-center space-x-2 text-sm uppercase tracking-[0.2em] font-label text-white/80">
+<span>Home</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-white">About Us</span>
+</nav>
+<h1 class="font-headline text-5xl md:text-7xl text-white max-w-3xl leading-[1.1]">
+                    Our Heritage &amp; <span class="italic">Excellence</span>
+</h1>
+</div>
+</section>
+<!-- Company Introduction -->
+<section class="py-32 px-8 max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+<div class="relative group">
+<div class="absolute -inset-4 border border-outline-variant/20 rounded-xl -z-10 translate-x-4 translate-y-4"></div>
+<img class="rounded-xl w-full h-[600px] object-cover editorial-shadow" data-alt="Wide shot of a clean modern textile manufacturing facility with rows of high-tech looms and industrial architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlOezZzi0x8foMzKZL-YNHEr240n7SdULEJZXrOAkv0ruJeSj7i8jF6UdHt5snG9VFHhGHXJo4cZQfPVgX92gYgSs002Hdly7TN9cLbYRaYRtxoGiQX1v-VISGlif-LlBxyfADgLzUnAp4YfEtz6sfjdD_JYkg549BNY0Dyn2hyH0HT0dw2sDMlNZt2qnbQnET8tgmFh9wxC-y1R5tSFhqMCtl4c5MKhDH14nrJvpHsnliY7r7seMZrTZLLlZ24rQW99vgGYK7KB0"/>
+</div>
+<div class="space-y-8">
+<label class="text-primary font-label text-xs uppercase tracking-[0.3em] font-bold">The Master Weaver Narrative</label>
+<h2 class="font-headline text-4xl md:text-5xl text-primary leading-tight">Artisan Precision <br/><span class="italic text-on-primary-container">Meets Industrial Scale</span></h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed text-lg">
+<p>Founded in the heart of a historic textile district, Master Weaver began with a singular obsession: the architecture of the thread. We believe that true luxury isn't just felt in the hand, but seen in the microscopic integrity of every weave.</p>
+<p>Today, we have evolved into a global powerhouse, blending the nuanced eye of the heritage craftsman with the relentless efficiency of modern automation. Our mill doesn't just produce fabric; it engineers experiences that span across fashion, interiors, and technical applications.</p>
+</div>
+<div class="pt-4">
+<div class="h-px w-24 bg-primary mb-6"></div>
+<p class="font-headline italic text-xl text-primary">"We weave the future into every yard, honoring the traditions of the past."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission, Vision, Values -->
+<section class="bg-surface-container-low py-32 rounded-[2.5rem] mx-4">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid md:grid-cols-3 gap-12">
+<!-- Mission -->
+<div class="bg-surface-container-lowest p-12 rounded-xl editorial-shadow group hover:-translate-y-2 transition-transform duration-500">
+<div class="mb-8 inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container/5 text-primary">
+<span class="material-symbols-outlined text-3xl">precision_manufacturing</span>
+</div>
+<h3 class="font-headline text-2xl mb-4 text-primary">Our Mission</h3>
+<p class="text-on-surface-variant leading-relaxed">To define the global standard for high-performance textiles through innovative engineering and uncompromising quality control.</p>
+</div>
+<!-- Vision -->
+<div class="bg-surface-container-lowest p-12 rounded-xl editorial-shadow group hover:-translate-y-2 transition-transform duration-500">
+<div class="mb-8 inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container/5 text-primary">
+<span class="material-symbols-outlined text-3xl">visibility</span>
+</div>
+<h3 class="font-headline text-2xl mb-4 text-primary">Our Vision</h3>
+<p class="text-on-surface-variant leading-relaxed">To become the world's most sustainable and technologically advanced textile partner, weaving a legacy of industrial elegance.</p>
+</div>
+<!-- Values -->
+<div class="bg-surface-container-lowest p-12 rounded-xl editorial-shadow group hover:-translate-y-2 transition-transform duration-500">
+<div class="mb-8 inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container/5 text-primary">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<h3 class="font-headline text-2xl mb-4 text-primary">Our Values</h3>
+<p class="text-on-surface-variant leading-relaxed">Precision, Integrity, and Stewardship. Every meter of fabric is a testament to our commitment to excellence and the environment.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Brand Story Timeline -->
+<section class="py-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<h2 class="font-headline text-4xl text-center mb-20 text-primary">A Legacy of <span class="italic">Milestones</span></h2>
+<div class="relative">
+<div class="absolute left-1/2 top-0 bottom-0 w-px bg-outline-variant/30 -translate-x-1/2 hidden md:block"></div>
+<div class="space-y-20">
+<!-- 1978 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pr-20 text-right">
+<span class="font-headline text-4xl text-primary/30 mb-2 block">1978</span>
+<h4 class="font-bold text-xl mb-3 text-primary">The First Shuttle</h4>
+<p class="text-on-surface-variant max-w-sm ml-auto">Founded in a small artisan mill, focused exclusively on premium silk weaving for local couture houses.</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-surface ring-4 ring-primary/5 z-10 hidden md:block"></div>
+<div class="md:w-1/2 md:pl-20"></div>
+</div>
+<!-- 1995 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pr-20"></div>
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-surface ring-4 ring-primary/5 z-10 hidden md:block"></div>
+<div class="md:w-1/2 md:pl-20">
+<span class="font-headline text-4xl text-primary/30 mb-2 block">1995</span>
+<h4 class="font-bold text-xl mb-3 text-primary">Global Horizon</h4>
+<p class="text-on-surface-variant max-w-sm">First international export to Paris, establishing Master Weaver as a name synonymous with industrial precision.</p>
+</div>
+</div>
+<!-- 2012 -->
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-0">
+<div class="md:w-1/2 md:pr-20 text-right">
+<span class="font-headline text-4xl text-primary/30 mb-2 block">2012</span>
+<h4 class="font-bold text-xl mb-3 text-primary">The Green Revolution</h4>
+<p class="text-on-surface-variant max-w-sm ml-auto">Achieved full sustainability certification and launched our first line of recycled high-tenacity fibers.</p>
+--- applications.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Applications | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#d2eca2",
+              "secondary-fixed": "#e4e4cc",
+              "surface-container": "#efeeec",
+              "surface-container-low": "#f5f3f1",
+              "inverse-primary": "#aec7f6",
+              "secondary-fixed-dim": "#c8c8b0",
+              "surface-tint": "#465f88",
+              "outline-variant": "#c4c6cf",
+              "on-tertiary-fixed-variant": "#394d14",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#1b1d0e",
+              "tertiary-container": "#182600",
+              "surface-variant": "#e3e2e0",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#799151",
+              "inverse-on-surface": "#f2f0ee",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#dbdad8",
+              "on-primary-container": "#708ab5",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#aec7f6",
+              "on-surface": "#1b1c1b",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#d6e3ff",
+              "error": "#ba1a1a",
+              "tertiary": "#060d00",
+              "surface-container-highest": "#e3e2e0",
+              "surface-bright": "#faf9f7",
+              "on-primary-fixed": "#001b3d",
+              "outline": "#74777f",
+              "surface": "#faf9f7",
+              "on-surface-variant": "#44474e",
+              "on-secondary-fixed-variant": "#474836",
+              "inverse-surface": "#303130",
+              "on-tertiary-fixed": "#131f00",
+              "primary-container": "#002147",
+              "on-secondary-container": "#636451",
+              "secondary": "#5e604d",
+              "surface-container-high": "#e9e8e6",
+              "tertiary-fixed-dim": "#b6d088",
+              "primary": "#000a1e",
+              "secondary-container": "#e1e1c9",
+              "on-error": "#ffffff",
+              "on-background": "#1b1c1b",
+              "on-primary-fixed-variant": "#2d476f",
+              "background": "#faf9f7"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .textile-gradient {
+        background: linear-gradient(135deg, #000a1e 0%, #002147 100%);
+      }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface font-body text-on-surface has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="is-active" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="is-active" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main class="pt-24"><!-- TopNavBar (Shared Component) --><nav class="fixed top-0 w-full z-50 bg-[#faf9f7]/80 dark:bg-[#000a1e]/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,33,71,0.04)]">
+<div class="flex justify-between items-center w-full px-12 py-6 max-w-none">
+<div class="font-noto-serif text-2xl font-bold tracking-tighter text-[#002147] dark:text-[#faf9f7]">Master Weaver</div>
+<div class="hidden md:flex items-center gap-12">
+<a class="text-[#5e604d] dark:text-[#c4c6cf] hover:text-[#002147] transition-colors font-noto-serif italic text-lg tracking-tight" href="collection.html">Collections</a>
+<a class="text-[#5e604d] dark:text-[#c4c6cf] hover:text-[#002147] transition-colors font-noto-serif italic text-lg tracking-tight" href="about.html">Heritage</a>
+<a class="text-[#5e604d] dark:text-[#c4c6cf] hover:text-[#002147] transition-colors font-noto-serif italic text-lg tracking-tight" href="sustainability.html">Sustainability</a>
+</div>
+<div class="flex items-center gap-8">
+<span class="material-symbols-outlined text-[#002147] cursor-pointer">search</span>
+<a class="bg-primary text-on-primary px-8 py-2.5 rounded-full font-label text-sm tracking-wide uppercase hover:opacity-80 transition-all duration-300 scale-102" href="contact.html" role="button">Contact Us</a>
+</div>
+</div>
+</nav><!-- Page Header --><!-- Intro Section --><section class="py-24 px-12 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7">
+<h2 class="font-headline text-4xl md:text-5xl text-primary leading-tight mb-8">Engineered for Performance, <br/><span class="italic font-normal">Crafted for Excellence</span></h2>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-2xl">
+                    At Master Weaver, we bridge the gap between high-precision industrial engineering and the timeless art of textile weaving. Our solutions are designed to meet the rigorous demands of global industries while maintaining an uncompromising commitment to aesthetic beauty and tactile luxury.
+                </p>
+</div>
+<div class="md:col-span-5 bg-surface-container-low p-12 rounded-xl border-l-4 border-primary">
+<p class="font-headline italic text-xl text-primary-container leading-relaxed">
+                    "We don't just manufacture fabric; we weave the structural foundation of modern living across six core sectors."
+                </p>
+</div>
+</div>
+</section><!-- Industry Bento Grid --><section class="bg-surface-container py-24 px-6 md:px-12">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Fashion & Apparel -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Fashion" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="high-fashion model wearing a textured wool coat standing in a minimalist concrete architectural space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXuDdmpipQmYsZuEiDm68RmdbNzNLdqvFdu2A-DnVi1MWEZTQncpUlqkGeQwCsYdGSzl2bbgpaoqQUuuMz1-KK6BWGJa3EUNhJZwoI6Jsh2nfIRt6RsM7WBR9JFT0VX0CfGeAZWUbZKc7LzBS5dl33MiUyKdbTjcwmKk4O3XICjo5kciaaQBm3Pl3zyg98qKsq6yIFTv8JcE69CzrTbBVHBfQt8R8Vn1ZluqqQnCT17eO5IqCJ5rTgUpnrfM_uskWLr8D_WhYagIo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Fashion &amp; Apparel</h3>
+<p class="font-body text-sm opacity-90 mb-6">Innovative textiles for high-performance activewear and luxury couture.</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors">Explore Solutions</button>
+</div>
+</div>
+<!-- Home Furnishing -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Home Furnishing" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="modern living room featuring heavy linen curtains and a textured upholstery sofa in neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChvdGB33Jmn2ZtRwFB_aH6FjDZpeNW6kjU4dMl8MnPn--S1alZj3bPmWBwp6yfO4aFIsijv_XwefPPAiIGdCoY2oeKk47L3thU9NayowQcyFxgxXD1Y3RQVma1ejyVILRL1aoR5hY9NP6g8CGmTJsMe0liW34Ng0cN1vK9fz_Fdn9fcdXO6LLO5ZrtMdMRue72m1S5BQss4tlLa9huCnhgkNDklnA1E5HKpop3xzHl3hp55hR11kKjn_yTDZr6XMzajDzLiZ394Sk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Home Furnishing</h3>
+<p class="font-body text-sm opacity-90 mb-6">Sustainable upholstery and decorative fabrics that redefine domestic comfort.</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors">Explore Solutions</button>
+</div>
+</div>
+<!-- Hospitality -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Hospitality" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="luxury hotel suite with crisp white bed linens and elegant drapery in a sunlit room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEJ7snMCQsiE5he__gaX3d0RCvODXSdKKKQBtS3n9cuvqbsiIMxwm5tmmqw-JxV9l8J4BOq6YbyG1mDYSXJOX1PJ2bOLZmzJCsox9NCpw0IK5Y8MtiyICpTb5vsqrXbLMOKYcTDteNJWM3ZgyRpuS22DZkGaarOQNURUVKGdxtlXZiETLDn2lP9Tn0ZpKOsY3-P3sUjSeKchFycAWGbCZDJam5_R6e-gBSbrjLJLONpK_4FbSJmkVDje181xcCcyebKW1I3t3FMqA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Hospitality</h3>
+<p class="font-body text-sm opacity-90 mb-6">Bespoke linens and flame-retardant textiles for premium global hotel chains.</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors">Explore Solutions</button>
+</div>
+</div>
+<!-- Healthcare -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Healthcare" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="close-up of medical grade antimicrobial textile fibers with a clinical clean aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb69OrIJedLfAey7k1JktmGXmi65VrmuVY5nyauBqiJhRxUtApJ1fE2bgzPGgqH7ZQAcp6xwklLcD33p1nOhzCnweHj4soKb9SzsaFxijINJPJ3hM17dfonenIMpxpyol6xgRxWoUVatNz9il-UCyzsVlmk6oZseXVIxcKLT5vbrrvBUJHgytocS4UpS9--qv2YWlTIowSsOBCzvZWqERP4KizEk9tfWqeHb0Q2imX-z6dwJzmGLH_Fp1_GxerZMkL6Uflf0yq_rI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Healthcare</h3>
+<p class="font-body text-sm opacity-90 mb-6">Antimicrobial and high-sterility fabrics designed for modern clinical environments.</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors">Explore Solutions</button>
+</div>
+</div>
+<!-- Automotive -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Automotive" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="interior of a luxury vehicle showing high-tenacity seat upholstery and technical fabric trim" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_LXCv_4JujzduronYoi_bND9uZrSLPrdkOtyx_RB-72QGP9OtEb_nuVZVreNnNleusCh9oiGJS2GFHOzgreF18XWYP5OIVPtWJGxLWJecwyuxMUuzKfV4coYKXyOTM5AC9pImLl7uX_enjvc8FNLfqzPvbxQZCv78CqPVFUIFxwc5wBRAddpkyNL_HUGSVk8myaocZuu62OAi0RnU3tCVX1f3N9OYus2VV1q4te2FSeKIvC1t3UbR26TuHHBBy-AJ-yUsDPcyafY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Automotive</h3>
+<p class="font-body text-sm opacity-90 mb-6">High-tenacity technical textiles for car interiors, safety belts, and acoustic panels.</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors">Explore Solutions</button>
+</div>
+</div>
+<!-- Industrial Manufacturing -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Industrial" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="industrial filtration fabric mesh being processed in a modern clean factory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyb8vXmuHqEn6-WZ2zrXYjGRE5PpYBHV4TfHd9MdeC8_LENET7ilyphzidmmKp_IKvt-sBvUYl0KZs8WsU4qaOTh7uffUN30HJg1AXLVzF15v919NROA70j37wf2wF1-bs1jFMioWFl6VZQvzdYUQHWB3VK_Vff_ajWRJYpBEFvsTmZGm1Rca5XCHAQhv0rgyZ5oziWl5IPO5oFbBvsdt5RAgxY3e6THiM_H9kISg3V6yb4rGbKX_s75qLD3C6jWlUbgJDFHOcxKY"/>
+--- collection.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Collections | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f2f0ee",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e3e2e0",
+              "on-primary-container": "#708ab5",
+              "tertiary-container": "#182600",
+              "on-secondary-fixed": "#1b1d0e",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "surface-dim": "#dbdad8",
+              "error": "#ba1a1a",
+              "surface": "#faf9f7",
+              "on-secondary-container": "#636451",
+              "on-surface-variant": "#44474e",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed": "#d2eca2",
+              "on-tertiary-container": "#799151",
+              "on-background": "#1b1c1b",
+              "on-secondary-fixed-variant": "#474836",
+              "inverse-surface": "#303130",
+              "secondary": "#5e604d",
+              "on-primary-fixed": "#001b3d",
+              "surface-container-low": "#f5f3f1",
+              "on-surface": "#1b1c1b",
+              "surface-bright": "#faf9f7",
+              "secondary-container": "#e1e1c9",
+              "background": "#faf9f7",
+              "surface-container-high": "#e9e8e6",
+              "tertiary": "#060d00",
+              "outline-variant": "#c4c6cf",
+              "on-primary-fixed-variant": "#2d476f",
+              "inverse-primary": "#aec7f6",
+              "surface-tint": "#465f88",
+              "on-tertiary-fixed-variant": "#394d14",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#e4e4cc",
+              "surface-variant": "#e3e2e0",
+              "on-tertiary-fixed": "#131f00",
+              "on-error": "#ffffff",
+              "primary-fixed": "#d6e3ff",
+              "primary": "#000a1e",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#b6d088",
+              "secondary-fixed-dim": "#c8c8b0",
+              "primary-fixed-dim": "#aec7f6",
+              "primary-container": "#002147",
+              "outline": "#74777f",
+              "surface-container": "#efeeec"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"],
+              "noto-serif": ["Noto Serif", "serif"],
+              "manrope": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            scale: {
+              '102': '1.02',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface font-body text-on-surface antialiased has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="is-active" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="is-active" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#faf9f7]/80 dark:bg-slate-900/80 backdrop-blur-md flex justify-between items-center px-6 md:px-12 py-6 w-full shadow-[0_10px_30px_rgba(0,33,71,0.04)]">
+<div class="flex items-center gap-8">
+<span class="font-noto-serif italic font-bold text-[#002147] dark:text-blue-100 text-2xl tracking-tighter">Master Weaver</span>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#002147] dark:text-blue-50 font-bold border-b-2 border-[#002147] dark:border-blue-400 pb-1 font-noto-serif text-lg tracking-tight" href="collection.html">Collections</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#002147] dark:hover:text-blue-200 transition-colors font-noto-serif text-lg tracking-tight" href="about.html">Mill Heritage</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#002147] dark:hover:text-blue-200 transition-colors font-noto-serif text-lg tracking-tight" href="sustainability.html">Sustainable Fiber</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#002147] dark:hover:text-blue-200 transition-colors font-noto-serif text-lg tracking-tight" href="#">Logistics</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#002147] dark:hover:text-blue-200 transition-colors font-noto-serif text-lg tracking-tight" href="contact.html">Contact</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full ring-1 ring-outline-variant/20 focus-within:ring-primary/30 transition-all">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-body" placeholder="Search fibers..." type="text"/>
+</div>
+<div class="flex gap-4">
+<button class="hover:opacity-80 transition-opacity text-[#002147] dark:text-blue-100 flex items-center">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+<button class="hover:opacity-80 transition-opacity text-[#002147] dark:text-blue-100 flex items-center">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-6 md:px-12 max-w-[1600px] mx-auto">
+<!-- Header Section -->
+<header class="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+<div class="lg:col-span-8">
+<h1 class="font-headline text-5xl md:text-7xl text-primary tracking-tight mb-6">The Textile Collection</h1>
+<p class="font-body text-xl text-secondary max-w-2xl leading-relaxed">
+                    A curated synthesis of <span class="font-noto-serif italic">artisan quality</span> and industrial precision. Explore our premium range of ethically sourced fibers and high-performance technical fabrics.
+                </p>
+</div>
+<div class="lg:col-span-4 flex justify-end">
+<div class="flex gap-4 items-center text-sm font-label tracking-widest uppercase text-on-surface-variant">
+<span>Est. 1924</span>
+<span class="h-px w-12 bg-outline-variant"></span>
+<span>Industrial Excellence</span>
+</div>
+</div>
+</header>
+<!-- Category Tabs -->
+<div class="mb-12 overflow-x-auto no-scrollbar">
+<div class="flex gap-2 min-w-max p-1 bg-surface-container-low rounded-full w-fit">
+<button class="px-8 py-3 rounded-full bg-primary text-on-primary font-bold transition-all shadow-sm">All Fabrics</button>
+<button class="px-8 py-3 rounded-full text-secondary hover:bg-surface-container-high transition-all">Cotton</button>
+<button class="px-8 py-3 rounded-full text-secondary hover:bg-surface-container-high transition-all">Silk</button>
+<button class="px-8 py-3 rounded-full text-secondary hover:bg-surface-container-high transition-all">Denim</button>
+<button class="px-8 py-3 rounded-full text-secondary hover:bg-surface-container-high transition-all">Linen</button>
+<button class="px-8 py-3 rounded-full text-secondary hover:bg-surface-container-high transition-all">Polyester</button>
+<button class="px-8 py-3 rounded-full text-secondary hover:bg-surface-container-high transition-all">Knit</button>
+<button class="px-8 py-3 rounded-full text-secondary hover:bg-surface-container-high transition-all">Woven</button>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-12">
+<!-- SideNavBar (Filters) -->
+<aside class="h-screen w-full lg:w-64 sticky top-24 shrink-0 bg-[#faf9f7] dark:bg-slate-900 flex flex-col gap-8 p-0 lg:p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#002147] dark:text-blue-100 font-noto-serif text-2xl font-bold">Filters</span>
+<span class="text-slate-500 dark:text-slate-400 font-manrope text-xs uppercase tracking-widest">Refine Collection</span>
+</div>
+<div class="space-y-8 overflow-y-auto no-scrollbar pb-10">
+<!-- Fabric Types -->
+<div class="group">
+<div class="flex items-center gap-3 mb-4 text-[#002147] dark:text-blue-50 font-bold bg-white/50 dark:bg-slate-800/50 rounded-lg p-2 translate-x-1 transition-transform">
+<span class="material-symbols-outlined" data-icon="texture">texture</span>
+<span class="font-manrope text-sm uppercase tracking-widest">Fabric Types</span>
+</div>
+<div class="flex flex-col gap-2 pl-4">
+<label class="flex items-center gap-3 text-slate-500 cursor-pointer hover:text-primary transition-colors">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm">Cotton</span>
+</label>
+<label class="flex items-center gap-3 text-slate-500 cursor-pointer hover:text-primary transition-colors">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm">Silk</span>
+</label>
+<label class="flex items-center gap-3 text-slate-500 cursor-pointer hover:text-primary transition-colors">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm">Linen</span>
+</label>
+</div>
+</div>
+<!-- Materials -->
+<div>
+<div class="flex items-center gap-3 mb-4 text-slate-500 hover:bg-[#f4f2ee] dark:hover:bg-slate-800 transition-all rounded-lg p-2">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span class="font-manrope text-sm uppercase tracking-widest">Materials</span>
+</div>
+<div class="flex flex-col gap-2 pl-4">
+<label class="flex items-center gap-3 text-slate-500 cursor-pointer hover:text-primary transition-colors">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm">Organic</span>
+</label>
+--- contact.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-tertiary-fixed-variant": "#394d14",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#aec7f6",
+                        "tertiary-fixed": "#d2eca2",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "on-surface-variant": "#44474e",
+                        "background": "#faf9f7",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "on-tertiary-container": "#799151",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e3e2e0",
+                        "surface": "#faf9f7",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#efeeec",
+                        "primary-container": "#002147",
+                        "primary": "#000a1e",
+                        "primary-fixed": "#d6e3ff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#060d00",
+                        "surface-container-low": "#f5f3f1",
+                        "outline-variant": "#c4c6cf",
+                        "on-primary-fixed": "#001b3d",
+                        "inverse-surface": "#303130",
+                        "tertiary-container": "#182600",
+                        "surface-tint": "#465f88",
+                        "surface-container-high": "#e9e8e6",
+                        "on-secondary-fixed-variant": "#474836",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e3e2e0",
+                        "surface-bright": "#faf9f7",
+                        "on-tertiary-fixed": "#131f00",
+                        "on-primary-container": "#708ab5",
+                        "secondary-fixed": "#e4e4cc",
+                        "surface-dim": "#dbdad8",
+                        "on-secondary-container": "#636451",
+                        "tertiary-fixed-dim": "#b6d088",
+                        "secondary": "#5e604d",
+                        "secondary-container": "#e1e1c9",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "outline": "#74777f",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "on-surface": "#1b1c1b",
+                        "primary-fixed-dim": "#aec7f6"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .font-notoserif { font-family: 'Noto Serif', serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-white has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="is-active" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="is-active" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#faf9f7]/80 dark:bg-[#000a1e]/80 backdrop-blur-md flex justify-between items-center px-8 py-4 max-w-full">
+<div class="text-2xl font-serif italic text-[#002147] dark:text-[#faf9f7]">Master Weaver Textiles</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#002147] transition-colors font-notoserif font-normal tracking-tight" href="collection.html">Collections</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#002147] transition-colors font-notoserif font-normal tracking-tight" href="sustainability.html">Sustainability</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#002147] transition-colors font-notoserif font-normal tracking-tight" href="#">Manufacturing</a>
+<a class="text-[#002147] dark:text-white font-semibold border-b-2 border-[#002147] dark:border-[#faf9f7] pb-1 font-notoserif tracking-tight" href="contact.html">Inquiry</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#002147] transition-colors font-notoserif font-normal tracking-tight" href="about.html">About</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden lg:flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-medium hover:scale-[1.02] transition-transform duration-300">
+                Request Samples
+            </button>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative w-full h-[614px] flex items-center overflow-hidden bg-primary">
+<div class="absolute inset-0 opacity-40">
+<img alt="Industrial Loom" class="w-full h-full object-cover" data-alt="Close-up of a sophisticated industrial textile loom with silver metallic parts and fine white threads in a high-end factory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcgdeDEm5O-GYr4RiGmVCmyYOAcmS97mBPwE03pJs6IwAHCygXVlEBwEnRaysYayJK91WS09KrD5-4fVHN8pEVHhP3sM9OZLY6N0_c0dDyk74sIUjrXCK9ChiZ6ek3Mi5Xymvguvh3yDP2SQIA6soxknFzLuYLpOV0b849eWxwDHN2VI5eZWKR7sRRdojnJ3XycmQU7EXqjGarWN6MKbrjOwMqV28BLHv9eUsRHzJoZxSxnHzBCooVapmdkgHOCidyOv14ObNzBEg"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/60 to-transparent"></div>
+<div class="container mx-auto px-8 relative z-10">
+<div class="max-w-2xl">
+<span class="font-label text-xs uppercase tracking-[0.3em] text-on-primary-container mb-4 block">Global Textile Partnerships</span>
+<h1 class="text-5xl md:text-7xl font-headline text-white leading-tight mb-6">Contact &amp; Inquiry</h1>
+<p class="text-lg md:text-xl text-slate-300 font-light leading-relaxed">
+                        Forging long-term industrial partnerships through precision engineering and artisan craftsmanship. Discuss your large-scale textile requirements with our global manufacturing team.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Contact Info Cards -->
+<section class="container mx-auto px-8 -mt-20 relative z-20">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Headquarters -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Milano Headquarters</h3>
+<p class="text-on-surface-variant leading-relaxed font-body text-sm">Via della Spiga, 15<br/>20121 Milano MI, Italy</p>
+</div>
+<!-- Card 2: Contact -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">call</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Direct Liaison</h3>
+<p class="text-on-surface-variant font-body text-sm">+39 02 1234 5678<br/>inquiry@masterweaver.it</p>
+</div>
+<!-- Card 3: Manufacturing -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">factory</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Factory Logistics</h3>
+<p class="text-on-surface-variant font-body text-sm">Industrial Zone B, Plot 42<br/>Biella, Piedmont, Italy</p>
+</div>
+<!-- Card 4: Hours -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Working Hours</h3>
+<p class="text-on-surface-variant font-body text-sm">Mon — Fri: 08:00 - 18:00 CET<br/>Saturday: By Appointment</p>
+</div>
+</div>
+</section>
+<!-- Main Form & Content -->
+<section class="container mx-auto px-8 py-24">
+<div class="flex flex-col lg:flex-row gap-20">
+<!-- Left Column: Form -->
+<div class="flex-1">
+<div class="mb-12">
+<h2 class="text-4xl font-headline text-primary mb-4">Project Inquiry</h2>
+<p class="text-on-surface-variant max-w-lg">Complete the form below for bulk orders, custom manufacturing, or technical textile consultations. Our specialists respond within 24 hours.</p>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Full Name</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="e.g. Alessandro Rossi" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Company Name</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="Your Enterprise" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Email Address</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="corporate@domain.com" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Phone Number</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="+39 ..." type="tel"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Product Interest</label>
+--- index.html
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Home | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f2f0ee",
+              "surface-variant": "#e3e2e0",
+              "on-primary-container": "#708ab5",
+              "surface-container-high": "#e9e8e6",
+              "secondary-fixed-dim": "#c8c8b0",
+              "primary-fixed-dim": "#aec7f6",
+              "tertiary-fixed": "#d2eca2",
+              "outline-variant": "#c4c6cf",
+              "on-surface": "#1b1c1b",
+              "surface-bright": "#faf9f7",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#060d00",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#2d476f",
+              "tertiary-fixed-dim": "#b6d088",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#d6e3ff",
+              "on-secondary": "#ffffff",
+              "background": "#faf9f7",
+              "on-secondary-fixed-variant": "#474836",
+              "surface": "#faf9f7",
+              "secondary": "#5e604d",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed": "#131f00",
+              "error": "#ba1a1a",
+              "surface-dim": "#dbdad8",
+              "on-primary-fixed": "#001b3d",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#e4e4cc",
+              "inverse-primary": "#aec7f6",
+              "surface-container-highest": "#e3e2e0",
+              "surface-container": "#efeeec",
+              "surface-container-low": "#f5f3f1",
+              "primary": "#000a1e",
+              "on-surface-variant": "#44474e",
+              "outline": "#74777f",
+              "inverse-surface": "#303130",
+              "on-secondary-fixed": "#1b1d0e",
+              "secondary-container": "#e1e1c9",
+              "on-error": "#ffffff",
+              "on-secondary-container": "#636451",
+              "surface-tint": "#465f88",
+              "tertiary-container": "#182600",
+              "on-background": "#1b1c1b",
+              "on-tertiary-fixed-variant": "#394d14",
+              "on-tertiary-container": "#799151",
+              "primary-container": "#002147",
+              "sage-light": "#f1f3ee",
+              "sage-accent": "#7d8b74"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "2xl": "2.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Manrope', sans-serif; background-color: #faf9f7; color: #1b1c1b; }
+      .font-noto-serif { font-family: 'Noto Serif', serif; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+      
+      .linen-texture {
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 86c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm76-26c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm-11 2c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm-33-3c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm-5 5c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm-13-7c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm-2 2c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm3 3c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm31 2c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm-3-7c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm-2 2c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1zm3 3c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1z' fill='%239C92AC' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+
+      .btn-hover-effect {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-hover-effect::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 1px;
+        background: currentColor;
+        transition: all 0.3s ease;
+      }
+      .btn-hover-effect:hover::after {
+        width: 100%;
+        left: 0;
+      }
+
+      .timeline-dot::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120%;
+        height: 120%;
+        border: 1px dashed rgba(255,255,255,0.2);
+        border-radius: 50%;
+        animation: spin 20s linear infinite;
+      }
+
+      @keyframes spin {
+        from { transform: translate(-50%, -50%) rotate(0deg); }
+        to { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head><body class="bg-surface linen-texture has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="is-active" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="is-active" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main class="pt-24"><!-- Top Info Bar --><div class="w-full bg-primary text-on-primary py-3 text-center text-[10px] tracking-[0.25em] font-label uppercase bg-primary-container/95 backdrop-blur-sm border-b border-white/5">
+    Certified Eco-Friendly &amp; Sustainable Manufacturing • Global Excellence
+</div><!-- Sticky Header (TopNavBar) --><!-- Hero Banner --><section class="relative min-h-screen flex items-center pt-32 pb-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover scale-105" data-alt="high-end close-up of luxurious white linen fabric with soft natural lighting and elegant folds showing fine texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD84pLZ7Y1uweaC7WnkWj-3E6r1MWhMYDlhJBZq6tvZ-n2EQo-PUaxOT24FLXslwiZ4WHvlFCumyuP_90ePxOE3_TRk6599enkonhwc_KJWOsYLt5GqTGqyILnFhNtYFcI9K0QNTM3ZoY2DtuHyJcSR9X73YRzulNdOVs5MhGktuBZNeXhPZzXmryMSmKZML48S8C7bGtYFa-9XQOOgZcWjsR8NgyBcu11Ktg5LKIUAL7Hv5X-q6fG6Z2Cv8hPkNftMaV75UDjWU_o"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
+<div class="max-w-3xl">
+<span class="font-label text-[10px] tracking-[0.4em] text-secondary font-extrabold uppercase mb-6 block opacity-80">Est. 1978 — Artisanal Precision</span>
+<h1 class="font-headline text-6xl md:text-8xl text-primary leading-[1.1] mb-10 font-medium">
+                The Art of <br/><span class="italic font-normal">Sensation</span> in Fiber
+            </h1>
+<p class="font-body text-xl md:text-2xl text-on-surface-variant/80 mb-12 leading-relaxed max-w-xl font-light">
+                Engineering premium textiles for the world's most discerning luxury brands through ethical innovation.
+            </p>
+<div class="flex flex-wrap gap-6">
+<button class="bg-primary text-on-primary px-12 py-5 rounded-full font-label font-bold text-xs tracking-widest uppercase hover:bg-primary-container hover:shadow-2xl transition-all group">
+                    View Master Collections <span class="inline-block transition-transform group-hover:translate-x-1 ml-2">→</span>
+</button>
+<button class="border border-outline-variant text-primary px-12 py-5 rounded-full font-label font-bold text-xs tracking-widest uppercase hover:bg-surface-container-low transition-all">
+                    Our Process
+                </button>
+</div>
+</div>
+</div>
+</section><!-- Client Logos Strip (Enhanced) --><section class="bg-surface py-16 border-y border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<p class="text-[10px] font-label font-bold tracking-[0.3em] uppercase text-center text-stone-400 mb-12">Trusted by Global Design Houses</p>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 items-center gap-12 opacity-50 transition-all">
+<div class="flex justify-center group"><span class="font-headline text-lg font-bold tracking-[0.2em] uppercase group-hover:opacity-100 transition-opacity">Ethereal</span></div>
+<div class="flex justify-center group"><span class="font-headline text-lg font-bold tracking-[0.2em] uppercase group-hover:opacity-100 transition-opacity">Loom &amp; Co.</span></div>
+<div class="flex justify-center group"><span class="font-headline text-lg font-bold tracking-[0.2em] uppercase group-hover:opacity-100 transition-opacity">Vanguard</span></div>
+<div class="flex justify-center group"><span class="font-headline text-lg font-bold tracking-[0.2em] uppercase group-hover:opacity-100 transition-opacity">Atelier 19</span></div>
+<div class="flex justify-center group"><span class="font-headline text-lg font-bold tracking-[0.2em] uppercase group-hover:opacity-100 transition-opacity">Sartorial</span></div>
+<div class="flex justify-center group"><span class="font-headline text-lg font-bold tracking-[0.2em] uppercase group-hover:opacity-100 transition-opacity">Monolith</span></div>
+</div>
+</div>
+</section><!-- Featured Categories --><section class="py-40 px-6 md:px-12 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+<div class="max-w-2xl">
+<span class="font-label text-[10px] tracking-[0.3em] text-secondary font-bold uppercase mb-4 block">Selection</span>
+--- insights.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Insights | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "#5e604d",
+              "primary": "#000a1e",
+              "inverse-surface": "#303130",
+              "on-secondary-container": "#636451",
+              "outline-variant": "#c4c6cf",
+              "on-tertiary-container": "#799151",
+              "on-background": "#1b1c1b",
+              "surface-container": "#efeeec",
+              "surface": "#faf9f7",
+              "on-secondary-fixed": "#1b1d0e",
+              "primary-container": "#002147",
+              "surface-tint": "#465f88",
+              "inverse-primary": "#aec7f6",
+              "surface-dim": "#dbdad8",
+              "surface-variant": "#e3e2e0",
+              "surface-container-highest": "#e3e2e0",
+              "on-primary-fixed-variant": "#2d476f",
+              "on-primary-fixed": "#001b3d",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#aec7f6",
+              "on-tertiary-fixed-variant": "#394d14",
+              "inverse-on-surface": "#f2f0ee",
+              "background": "#faf9f7",
+              "tertiary-container": "#182600",
+              "on-primary": "#ffffff",
+              "tertiary": "#060d00",
+              "secondary-fixed-dim": "#c8c8b0",
+              "on-error": "#ffffff",
+              "tertiary-fixed-dim": "#b6d088",
+              "secondary-container": "#e1e1c9",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e9e8e6",
+              "on-surface": "#1b1c1b",
+              "on-secondary-fixed-variant": "#474836",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed": "#d2eca2",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#e4e4cc",
+              "on-surface-variant": "#44474e",
+              "primary-fixed": "#d6e3ff",
+              "on-primary-container": "#708ab5",
+              "outline": "#74777f",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "surface-bright": "#faf9f7",
+              "on-tertiary-fixed": "#131f00",
+              "surface-container-low": "#f5f3f1"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #faf9f7;
+        color: #1b1c1b;
+        font-family: 'Manrope', sans-serif;
+      }
+      .font-serif-italic {
+        font-family: 'Noto Serif', serif;
+        font-style: italic;
+      }
+      .premium-shadow {
+        box-shadow: 0 10px 30px rgba(0, 33, 71, 0.04), 0 4px 8px rgba(0, 33, 71, 0.02);
+      }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="is-active" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="is-active" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+<!-- TopAppBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-[#faf9f7]/80 backdrop-blur-md">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 py-6">
+<div class="text-2xl font-serif italic text-[#002147] font-headline">Textile Insights</div>
+<div class="hidden md:flex items-center space-x-8 font-body">
+<a class="text-[#002147] border-b-2 border-[#002147] pb-1" href="#">Trends</a>
+<a class="text-slate-500 hover:text-[#002147] transition-colors" href="sustainability.html">Sustainability</a>
+<a class="text-slate-500 hover:text-[#002147] transition-colors" href="#">Innovation</a>
+<a class="text-slate-500 hover:text-[#002147] transition-colors" href="#">Archives</a>
+<a class="text-slate-500 hover:text-[#002147] transition-colors" href="about.html">About</a>
+</div>
+<button class="bg-primary text-on-primary px-8 py-2.5 rounded-full font-medium hover:opacity-80 transition-all scale-102 ease-out">
+                Subscribe
+            </button>
+</div>
+</nav>
+<main class="pt-32">
+<!-- Editorial Hero Section -->
+<section class="max-w-7xl mx-auto px-8 mb-20">
+<div class="max-w-3xl">
+<span class="font-label text-on-secondary-container uppercase tracking-[0.2rem] text-[0.7rem] block mb-4">The Master Weaver Journal</span>
+<h1 class="font-headline text-primary text-5xl md:text-7xl italic leading-tight mb-8">Textile Insights</h1>
+<p class="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
+                    The latest developments in high-precision manufacturing, sustainable fiber, and the future of industrial elegance.
+                </p>
+</div>
+</section>
+<!-- Featured Article: Cinematic Layout -->
+<section class="max-w-7xl mx-auto px-8 mb-32">
+<div class="relative rounded-xl overflow-hidden group bg-surface-container-low">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
+<div class="lg:col-span-7 h-[500px] lg:h-[700px] overflow-hidden">
+<img alt="Master Weaver Production" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Cinematic close-up of a high-tech modern industrial loom with hundreds of white threads running through precision metal guides in a clean factory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1wQgiuVdtyohBPX6Qo4p-UiOLnuDoAbLlEll0cubmEY6wca-_25vJC7JhLN6yCjeZlRX6AyCr5vBozs1qwieaWVjoeVKig28I7uMxOInGxDl3jogvX2sJudLf5Wqj0q6LGCwZxgRy6_R_DKC4ae0lFMjN-HQW96FLyYKmTx8NR_PxwW0utHycybfzqdeTdgjFQGTvcPuCF4f6orr83sFeYE-azBIX4EBAE-DNDYrRKssqKdbrwIABDfUGTJU5jcTTS3CkgdPzfc"/>
+</div>
+<div class="lg:col-span-5 flex flex-col justify-center p-12 lg:p-20 bg-surface-container-lowest">
+<span class="font-label text-secondary uppercase tracking-widest text-xs mb-6">Featured Innovation</span>
+<h2 class="font-headline text-primary text-4xl leading-tight mb-6 italic">
+                            The Rise of Circularity: How Master Weaver is Pioneering Closed-Loop Textile Production.
+                        </h2>
+<p class="font-body text-on-surface-variant text-lg mb-10 leading-relaxed">
+                            Exploring the intersection of tradition and technology as we transition to a 100% waste-free manufacturing cycle, redefining luxury through the lens of responsibility.
+                        </p>
+<div>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-medium flex items-center gap-3 hover:opacity-90 transition-all premium-shadow">
+                                Read Article
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Filter & Search Bar Row -->
+<section class="max-w-7xl mx-auto px-8 mb-16">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-b border-outline-variant/20 pb-8">
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-body text-sm font-medium">All Updates</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-body text-sm font-medium hover:bg-secondary-container transition-colors">Industry News</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-body text-sm font-medium hover:bg-secondary-container transition-colors">Fabric Trends</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-body text-sm font-medium hover:bg-secondary-container transition-colors">Sustainability</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-body text-sm font-medium hover:bg-secondary-container transition-colors">Innovation</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-body text-sm font-medium hover:bg-secondary-container transition-colors">Mill Life</button>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/60 group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-12 pr-6 py-3 bg-surface-container-low rounded-full w-full lg:w-72 focus:ring-0 focus:outline-none focus:bg-surface-container-lowest border-none transition-all font-body text-sm" placeholder="Search insights..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Main Content: Grid and Sidebar Layout -->
+<section class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Blog Card Grid -->
+<div class="lg:col-span-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Card 1 -->
+<article class="group flex flex-col">
+<div class="aspect-[4/3] rounded-xl overflow-hidden mb-6">
+<img alt="Merino 180s" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Extreme close-up macro photography of fine grey merino wool fabric showing the intricate weave texture and soft fibers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQWiH9SrbxzuEX6IldIov2N07wzwHD65NGIM_t1FbtnJ6lC7PVaa8iELFe0hDu9hh8Q5_ZwEmAFGA8ch5LKY1DQQ6t2h0VQn261vJVFXAeXJYKu18OD82biZapQ99-YYo28Y5BJ_zJQz-BWeDMHTzVJcK71QlF6pNFmy_p8OkT5-1GtrqpS-X_1iHaGzJIOsR1VezEvJ252-VqzX4EYm-0qvg8MUl_IoB7LXF5ADyR6VRi___uAL_pCRFRZ_NH11sAJKV2vITmATA"/>
+</div>
+<span class="font-label text-secondary-fixed-dim uppercase tracking-[0.1rem] text-[0.65rem] font-bold mb-3">Trends</span>
+<h3 class="font-headline text-primary text-2xl italic leading-tight mb-4 group-hover:text-on-primary-container transition-colors">Merino 180s: The Science of the Perfect Drape</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed mb-6">
+                            Analyzing the molecular structure of high-twist yarns and why they are essential for the next generation of breathable suiting.
+                        </p>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-body text-xs text-slate-400">By Elara Vance • Oct 12, 2024</span>
+<a class="flex items-center gap-1 text-sm font-medium text-primary hover:gap-2 transition-all" href="#">
+                                Read More <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group flex flex-col">
+<div class="aspect-[4/3] rounded-xl overflow-hidden mb-6">
+--- product-details.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Details | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#e4e4cc",
+                        "inverse-on-surface": "#f2f0ee",
+                        "surface-dim": "#dbdad8",
+                        "on-tertiary-fixed": "#131f00",
+                        "surface-container": "#efeeec",
+                        "secondary": "#5e604d",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474e",
+                        "surface": "#faf9f7",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#182600",
+                        "surface-container-highest": "#e3e2e0",
+                        "inverse-primary": "#aec7f6",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#b6d088",
+                        "primary-fixed-dim": "#aec7f6",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#060d00",
+                        "on-tertiary-container": "#799151",
+                        "on-background": "#1b1c1b",
+                        "secondary-container": "#e1e1c9",
+                        "outline": "#74777f",
+                        "surface-variant": "#e3e2e0",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-low": "#f5f3f1",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "on-tertiary-fixed-variant": "#394d14",
+                        "on-primary-fixed": "#001b3d",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "inverse-surface": "#303130",
+                        "on-surface": "#1b1c1b",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#d2eca2",
+                        "on-secondary-fixed-variant": "#474836",
+                        "surface-container-high": "#e9e8e6",
+                        "surface-tint": "#465f88",
+                        "primary": "#000a1e",
+                        "outline-variant": "#c4c6cf",
+                        "background": "#faf9f7",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#faf9f7",
+                        "primary-container": "#002147",
+                        "on-secondary-container": "#636451",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#708ab5",
+                        "on-error-container": "#93000a"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #faf9f7; color: #1b1c1b; }
+        .serif { font-family: 'Noto Serif', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface text-on-surface has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-stone-50/80 dark:bg-slate-950/80 backdrop-blur-lg shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="font-serif italic text-2xl text-slate-900 dark:text-stone-100">Master Weaver</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-slate-900 dark:text-stone-50 font-bold border-b-2 border-slate-900 dark:border-stone-50 pb-1 font-serif tracking-tight" href="collection.html">Collections</a>
+<a class="text-slate-500 dark:text-stone-400 hover:text-slate-900 dark:hover:text-stone-100 transition-colors font-serif tracking-tight" href="sustainability.html">Sustainability</a>
+<a class="text-slate-500 dark:text-stone-400 hover:text-slate-900 dark:hover:text-stone-100 transition-colors font-serif tracking-tight" href="about.html">Heritage</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="material-symbols-outlined text-slate-900 dark:text-stone-100 hover:opacity-80 transition-all duration-300">search</button>
+<a class="bg-primary text-on-primary px-8 py-3 rounded-full font-label text-sm uppercase tracking-widest hover:opacity-90 active:scale-95 transition-all transition-transform" href="contact.html" role="button">Request Quote</a>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 max-w-screen-2xl mx-auto px-8">
+<!-- Breadcrumb -->
+<nav class="flex items-center space-x-2 mb-12 text-sm font-label tracking-widest uppercase text-on-surface-variant/60">
+<a class="hover:text-primary transition-colors" href="collection.html">Collections</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Wool</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-semibold">Indigo 180s Superfine</span>
+</nav>
+<!-- Product Hero Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+<!-- Gallery Sidebar (Asymmetric Layout) -->
+<div class="lg:col-span-1 flex lg:flex-col space-x-4 lg:space-x-0 lg:space-y-4 order-2 lg:order-1">
+<div class="w-20 h-20 rounded-lg overflow-hidden cursor-pointer ring-2 ring-primary">
+<img alt="Texture Close-up" class="w-full h-full object-cover" data-alt="extreme close-up of navy blue fine wool textile showing intricate twill weave pattern and soft fiber texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3reiPqX7j2IuqaCDJ-NPB4HF5e3E8UvLFM64Uxh7RGdS1R9f_sRjVaCkerJlrEmBHKHrae8eS9yHWQvfrpdaAgR3-1rwPNe69TKmW2b4_rg-7yZIuTFZ9SV58GHciVwxvHcku4m440xo3vPwpLTTr7vgLsY3nyS1QxAg03gsBdJ7uaitpwsdT4-g9XxG53hMwy_zX8xWeZP0j8hW4UNEL8XzffXUMpDUQE9b5LtSFeTWJ3uoQy6ZpqBCxiivLQBdCx4Nc6vPymXg"/>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden cursor-pointer hover:opacity-70 transition-opacity">
+<img alt="Fabric Drape" class="w-full h-full object-cover" data-alt="draped navy blue fabric showing elegant folds and smooth sheen under professional studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpE6O0uwmRdJuOnkwSHOecgVTNyMNrYPkbD0akuPdKyn9bj54nU0eMFvKFfXngaVD6ps3paD5Z-w4w-6IN4iNNh63d39VBsvNd-Yz8RszGkOXSBOLbYF0I9U55a7Wy-CgJUPKvdpcYlPbEcn8xKSOartQj62exdHrSIy1rA0YlLIhuLpo5_4IJBW3l0wYpLRPGYB-fzmQOtZNvBPZDM9pa-fipQ1aGacwPk38IGGGMQY4hVLG9dxyNbM9IbVEMExPA76lWdWqkX30"/>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden cursor-pointer hover:opacity-70 transition-opacity">
+<img alt="Manufacturing Detail" class="w-full h-full object-cover" data-alt="industrial textile loom weaving fine blue merino wool threads in a modern clean factory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2DB9xJ1S5w5qpchHMjD8iS7Su7C4Sf9qKhDnlhRSJ98EjQ8jHTIHQedTvGF0ZqQU3tWngWdU4OB6kDKy5efqLJR4SvL8Pm031HJKW_yBjfE_NzuSItsdqaxSFHwpbVo1rJHWTRDPHAvPiGHr6xRL_yd2nsSWTqTXk66Y_vpSRiV4dIznvnZOlt-Rb7QP1PtUd10_zAa29kVQpgbtD0PwWODCybjSz0tYxicx-jQnSFCTMQsWeOmYgvgCT3xmIslbAIIK5MS_H9ok"/>
+</div>
+</div>
+<!-- Main Image -->
+<div class="lg:col-span-6 order-1 lg:order-2">
+<div class="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative group">
+<img alt="Main Product View" class="w-full h-full object-cover" data-alt="large piece of luxury navy blue merino wool fabric draped elegantly over a minimalist stand against a warm gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVX7oPMTxliPwMm3YRo0kcudDawCxLt87CouvvjrOS2CmHaeICLaO5ZwsSgk4JukWolpiO_EBBwwWutsQ2NpO6TctnYdp6fcY7T2JcM7-trTOF5sC40BAcV3KcVKFY6pQuF16ds4KrZX98oX_n9cMwoYt6fNYHk-ukoCx4Q4jymoARihSGJQ30BmlaCimt8VLIzqiEGJ3fxw3bg55i3MFAolFck_UlON9qYo93XvuGMHdsqWNdQaRqgHj5j7FJZ9PMdQ9ti653Gw4"/>
+<div class="absolute bottom-6 right-6 flex space-x-2">
+<button class="bg-surface-container-lowest/80 backdrop-blur-md p-3 rounded-full material-symbols-outlined text-primary shadow-sm hover:bg-white transition-all">zoom_in</button>
+<button class="bg-surface-container-lowest/80 backdrop-blur-md p-3 rounded-full material-symbols-outlined text-primary shadow-sm hover:bg-white transition-all">fullscreen</button>
+</div>
+</div>
+</div>
+<!-- Product Info -->
+<div class="lg:col-span-5 order-3">
+<div class="sticky top-40">
+<p class="font-label text-xs tracking-[0.2em] text-on-surface-variant uppercase mb-4">Italian Milled Luxury Wool</p>
+<h1 class="serif text-5xl text-primary font-bold leading-tight mb-6">Indigo 180s Superfine Merino</h1>
+<p class="text-lg text-on-surface-variant leading-relaxed mb-8 font-light italic">
+                        The pinnacle of textile engineering. Our 180s wool offers an unparalleled weight-to-warmth ratio, providing a silk-like handfeel with the structural integrity required for bespoke tailoring.
+                    </p>
+<!-- Color Swatches -->
+<div class="mb-10">
+<p class="font-label text-[0.7rem] tracking-widest text-on-surface-variant uppercase mb-4">Available Colorways</p>
+<div class="flex space-x-3">
+<button class="w-10 h-10 rounded-full ring-2 ring-primary ring-offset-2 bg-[#001b3d]" title="Indigo Navy"></button>
+<button class="w-10 h-10 rounded-full bg-[#474836] hover:scale-110 transition-transform" title="Slate"></button>
+<button class="w-10 h-10 rounded-full bg-[#303130] hover:scale-110 transition-transform" title="Charcoal"></button>
+</div>
+</div>
+<!-- CTA Actions -->
+<div class="flex flex-col space-y-4 mb-12">
+<a class="w-full bg-primary text-on-primary py-5 rounded-full font-label text-sm uppercase tracking-[0.2em] font-bold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center space-x-2" href="contact.html" role="button">
+<span>Request Quote</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<div class="grid grid-cols-2 gap-4">
+<button class="w-full border border-outline-variant/30 py-4 rounded-full font-label text-xs uppercase tracking-widest text-primary hover:bg-surface-container-low transition-colors flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Download Specs</span>
+</button>
+<a class="w-full border border-outline-variant/30 py-4 rounded-full font-label text-xs uppercase tracking-widest text-primary hover:bg-surface-container-low transition-colors" href="contact.html" role="button">
+                                Contact Sales
+                            </a>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex items-center space-x-8 pt-8 border-t border-outline-variant/10">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 flex items-center justify-center grayscale opacity-60">
+<span class="material-symbols-outlined text-4xl">eco</span>
+</div>
+<p class="text-[0.6rem] font-bold tracking-widest uppercase mt-2">GOTS Certified</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 flex items-center justify-center grayscale opacity-60">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<p class="text-[0.6rem] font-bold tracking-widest uppercase mt-2">OEKO-TEX 100</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 flex items-center justify-center grayscale opacity-60">
+<span class="material-symbols-outlined text-4xl">factory</span>
+</div>
+<p class="text-[0.6rem] font-bold tracking-widest uppercase mt-2">Made in Italy</p>
+</div>
+</div>
+</div>
+</div>
+--- sustainability.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sustainability | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#ffffff",
+              "primary-container": "#002147",
+              "primary-fixed": "#d6e3ff",
+              "secondary-fixed-dim": "#c8c8b0",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#b6d088",
+              "on-tertiary-container": "#799151",
+              "inverse-primary": "#aec7f6",
+              "on-background": "#1b1c1b",
+              "surface-container": "#efeeec",
+              "on-error": "#ffffff",
+              "on-secondary-fixed-variant": "#474836",
+              "primary-fixed-dim": "#aec7f6",
+              "primary": "#000a1e",
+              "on-primary-container": "#708ab5",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#636451",
+              "surface-dim": "#dbdad8",
+              "surface-container-highest": "#e3e2e0",
+              "surface-bright": "#faf9f7",
+              "on-tertiary-fixed-variant": "#394d14",
+              "surface": "#faf9f7",
+              "on-tertiary": "#ffffff",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f5f3f1",
+              "background": "#faf9f7",
+              "secondary": "#5e604d",
+              "on-tertiary-fixed": "#131f00",
+              "secondary-fixed": "#e4e4cc",
+              "on-secondary-fixed": "#1b1d0e",
+              "outline": "#74777f",
+              "tertiary": "#060d00",
+              "surface-variant": "#e3e2e0",
+              "on-surface-variant": "#44474e",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#001b3d",
+              "on-error-container": "#93000a",
+              "on-surface": "#1b1c1b",
+              "outline-variant": "#c4c6cf",
+              "secondary-container": "#e1e1c9",
+              "tertiary-container": "#182600",
+              "inverse-surface": "#303130",
+              "tertiary-fixed": "#d2eca2"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; background-color: #faf9f7; color: #1b1c1b; }
+        .font-noto-serif { font-family: 'Noto Serif', serif; }
+        .text-editorial-lg { font-size: 3.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="selection:bg-primary-container selection:text-on-primary-container has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="is-active" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="is-active" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="is-active" href="contact.html">Inquiry</a></nav>
+</header>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-stone-50/80 dark:bg-slate-950/80 backdrop-blur-md shadow-[0_10px_30px_rgba(0,33,71,0.04)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="font-noto-serif italic font-bold text-slate-900 dark:text-stone-50 text-2xl tracking-tight">LUXE TEXTILES</div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="font-noto-serif tracking-tight text-lg text-slate-500 dark:text-stone-400 hover:text-slate-900 dark:hover:text-stone-50 transition-colors" href="collection.html">Collections</a>
+<a class="font-noto-serif tracking-tight text-lg text-slate-900 dark:text-stone-50 border-b-2 border-slate-900 dark:border-stone-50 pb-1" href="sustainability.html">Sustainability</a>
+<a class="font-noto-serif tracking-tight text-lg text-slate-500 dark:text-stone-400 hover:text-slate-900 dark:hover:text-stone-50 transition-colors" href="about.html">Mill Heritage</a>
+<a class="font-noto-serif tracking-tight text-lg text-slate-500 dark:text-stone-400 hover:text-slate-900 dark:hover:text-stone-50 transition-colors" href="sustainability.html">Certifications</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-slate-900" data-icon="search">search</button>
+<a class="bg-primary-container text-on-primary px-8 py-2.5 rounded-full font-label text-sm uppercase tracking-widest hover:opacity-80 transition-all duration-300 scale-102" href="contact.html" role="button">Enquire</a>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[870px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Sustainable fiber production" class="w-full h-full object-cover grayscale-[20%] contrast-[110%]" data-alt="Cinematic wide shot of golden organic cotton fields at sunrise with soft morning mist and warm sunlight flares" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFRyf4A8DcinFT7dxZJ1UIBjmRJcAbRIZwIls2o8uvbqmI9Xy-Q9loB_BxJ--DLjlrZKSP5zA_0Vzv9KYRzpskoleh92BxnhYRNNqca7php9esyQt1-ePGF9reWG32kYNgIhB-Gxz0EfpXovMIZdZBTsDsCtmq0l8VJwnTu4RIKBnXFl4KrqzIQ0UfmIUxILC0uRZZzgLeoz5BL_BiCG0MGkQJzog83BsCi_Ku51c90fEGyAoDItyWdozinGcF0xO8ZGl63NewGSM"/>
+<div class="absolute inset-0 bg-primary/30 mix-blend-multiply"></div>
+</div>
+<div class="relative z-10 max-w-screen-2xl mx-auto px-12 w-full">
+<div class="max-w-4xl">
+<span class="inline-block px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-[0.7rem] uppercase tracking-[0.2em] mb-8">Responsible Manufacturing</span>
+<h1 class="font-noto-serif text-editorial-lg text-on-primary mb-8">Sustainability &amp; <br/><span class="italic font-normal">Global Standards</span></h1>
+<p class="text-on-primary/90 text-xl font-light leading-relaxed max-w-2xl mb-12">
+                        Merging century-old weaving heritage with future-proof ecological stewardship. We define quality through the lens of longevity, ethical transparency, and circular innovation.
+                    </p>
+<div class="flex gap-4">
+<a class="bg-surface-container-lowest text-primary px-10 py-4 rounded-full font-label text-xs uppercase tracking-widest hover:scale-105 transition-transform" href="sustainability.html" role="button">Explore Our Impact</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Eco-Friendly Introduction -->
+<section class="py-32 bg-secondary-container/30">
+<div class="max-w-screen-2xl mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+<div class="lg:col-span-7">
+<h2 class="font-noto-serif text-4xl text-primary mb-8 leading-tight">The Transition to <span class="italic">Circular Production</span></h2>
+<div class="space-y-6 text-on-secondary-container text-lg leading-relaxed font-light">
+<p>Our commitment transcends simple carbon offsetting. We are re-engineering the very DNA of textile manufacturing. By implementing a closed-loop system, we ensure that every fiber, drop of water, and watt of energy is utilized with industrial precision and artistic intent.</p>
+<p>From the sourcing of regenerative raw materials to our zero-waste finishing processes, the Master Weaver approach ensures that luxury and ecology are no longer at odds, but woven into a single narrative of excellence.</p>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-square rounded-xl overflow-hidden shadow-2xl">
+<img alt="Sustainable yarn" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" data-alt="Macro photography of raw undyed linen fibers arranged in organic circular patterns on a neutral stone background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW-VzWcB03PF4ckhuHw2vxpuDBOexc5GjncKW_cBfue0W5hYiJgR9yr2GPIO7Gm-QVhfDNex5sePHLCBd9E8eN116AuVAkGHUFcPK6VTU8dfVpQ8VpHKxu_JWOGJNwf2kNMFs1mfvzzSgeesgHvjLWv2eGFbBy3XfgkygpsUdmtQvcpA51hyQrkEbygoj6GvANSIuL9dmB5JqFicYiADBo7okoizBH-_giAKpIs0aoj13Fw9wsPRC3J_wAyBpT5NFpZ7kg88Nk-sg"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-primary-container p-8 rounded-xl text-on-primary max-w-[240px]">
+<p class="font-noto-serif italic text-xl">"True luxury leaves no trace behind but timeless beauty."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Pillars Section -->
+<section class="py-32 bg-surface">
+<div class="max-w-screen-2xl mx-auto px-12 text-center mb-20">
+<span class="font-label text-xs uppercase tracking-[0.3em] text-secondary mb-4 block">The Framework</span>
+<h2 class="font-noto-serif text-5xl text-primary">Our Five Core Pillars</h2>
+</div>
+<div class="max-w-screen-2xl mx-auto px-12 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+<!-- Pillar 1 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-[0_20px_40px_rgba(0,33,71,0.06)] transition-all duration-500 group">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center mb-8 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="water_drop">water_drop</span>
+</div>
+<h3 class="font-noto-serif text-xl mb-4 text-primary">Water Conservation</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Advanced filtration recycling 98% of process water back into production cycles.</p>
+</div>
+<!-- Pillar 2 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-[0_20px_40px_rgba(0,33,71,0.06)] transition-all duration-500 group">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center mb-8 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="verified_user">verified_user</span>
+</div>
+<h3 class="font-noto-serif text-xl mb-4 text-primary">Ethical Sourcing</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Direct-to-farm partnerships ensuring fair wages and regenerative agriculture.</p>
+</div>
+<!-- Pillar 3 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-[0_20px_40px_rgba(0,33,71,0.06)] transition-all duration-500 group">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center mb-8 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="recycling">recycling</span>
+</div>
+<h3 class="font-noto-serif text-xl mb-4 text-primary">Low-Waste Production</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Precision cutting and yarn reclamation systems minimizing landfill impact.</p>
+</div>
+<!-- Pillar 4 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-[0_20px_40px_rgba(0,33,71,0.06)] transition-all duration-500 group">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center mb-8 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="inventory_2">inventory_2</span>
+</div>
+<h3 class="font-noto-serif text-xl mb-4 text-primary">Recyclable Materials</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">100% biodegradable or infinitely recyclable fiber compositions.</p>
+</div>
+<!-- Pillar 5 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-[0_20px_40px_rgba(0,33,71,0.06)] transition-all duration-500 group">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center mb-8 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="solar_power">solar_power</span>
+</div>
+<h3 class="font-noto-serif text-xl mb-4 text-primary">Energy Efficiency</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Mill operations powered by 100% on-site renewable solar and wind energy.</p>
+</div>
+</div>
+</section>
+<!-- Certifications Showcase -->
+<section class="py-32 bg-surface-container">
+--- assets/site.js
+
+(function(){
+  const btn = document.querySelector('[data-mobile-menu-button]');
+  const panel = document.querySelector('[data-mobile-menu]');
+  if (btn && panel) {
+    btn.addEventListener('click', function(){
+      const open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-mobile-menu] a').forEach(function(link){
+    link.addEventListener('click', function(){
+      if(panel){panel.classList.remove('open');}
+      if(btn){btn.setAttribute('aria-expanded','false');}
+    });
+  });
+})();

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-tertiary-fixed-variant": "#394d14",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#aec7f6",
+                        "tertiary-fixed": "#d2eca2",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "on-surface-variant": "#44474e",
+                        "background": "#faf9f7",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "on-tertiary-container": "#799151",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e3e2e0",
+                        "surface": "#faf9f7",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#efeeec",
+                        "primary-container": "#002147",
+                        "primary": "#000a1e",
+                        "primary-fixed": "#d6e3ff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#060d00",
+                        "surface-container-low": "#f5f3f1",
+                        "outline-variant": "#c4c6cf",
+                        "on-primary-fixed": "#001b3d",
+                        "inverse-surface": "#303130",
+                        "tertiary-container": "#182600",
+                        "surface-tint": "#465f88",
+                        "surface-container-high": "#e9e8e6",
+                        "on-secondary-fixed-variant": "#474836",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e3e2e0",
+                        "surface-bright": "#faf9f7",
+                        "on-tertiary-fixed": "#131f00",
+                        "on-primary-container": "#708ab5",
+                        "secondary-fixed": "#e4e4cc",
+                        "surface-dim": "#dbdad8",
+                        "on-secondary-container": "#636451",
+                        "tertiary-fixed-dim": "#b6d088",
+                        "secondary": "#5e604d",
+                        "secondary-container": "#e1e1c9",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "outline": "#74777f",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "on-surface": "#1b1c1b",
+                        "primary-fixed-dim": "#aec7f6"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .font-notoserif { font-family: 'Noto Serif', serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><style>
+/* Shared responsive refinements */
+img{max-width:100%;height:auto;}
+.site-mobile-panel a:last-child{margin-top:.35rem;background:#002147;color:#fff;}
+.site-mobile-panel a:last-child:hover{background:#173764;}
+@media (max-width: 1023px){
+  .site-header{padding: .85rem .85rem 0;}
+  .site-header__shell{padding:.8rem .95rem;}
+  .site-brand{font-size:1.25rem;}
+}
+[data-card-link]{cursor:pointer;}
+[data-card-link]:focus-visible{outline:2px solid #002147;outline-offset:4px;}
+.collection-main{padding-top:1.5rem;}
+@media (min-width:768px){.collection-main{padding-top:2rem;}}
+.collection-sidebar{height:auto;position:static;top:auto;}
+.collection-sidebar__inner{overflow:visible;padding-bottom:0;}
+@media (min-width:1024px){
+  .collection-sidebar{position:sticky;top:7.5rem;height:calc(100vh - 8.5rem);}
+  .collection-sidebar__inner{overflow:auto;padding-bottom:2.5rem;}
+}
+.collection-product-grid{align-items:start;}
+.collection-card .material-symbols-outlined{pointer-events:none;}
+.collection-card .view-details-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;}
+@media (max-width: 767px){
+  .collection-main{padding-left:1rem;padding-right:1rem;padding-bottom:4rem;}
+  .collection-hero{margin-bottom:2.5rem;}
+  .collection-title{font-size:2.75rem;line-height:1.04;}
+  .collection-copy{font-size:1rem;line-height:1.8;}
+  .collection-meta{justify-content:flex-start;font-size:.7rem;gap:.75rem;}
+  .collection-tabs{margin-bottom:1.5rem;}
+  .collection-tabs .tabs-row{padding:.35rem;gap:.25rem;}
+  .collection-tabs .tabs-row button{padding:.7rem 1rem;font-size:.85rem;white-space:nowrap;}
+  .collection-layout{gap:2rem;}
+  .collection-sidebar{padding:0;gap:1.25rem;}
+  .collection-sidebar .filters-title{font-size:2rem;line-height:1;}
+  .collection-sidebar .collection-search{order:-1;}
+  .collection-sidebar__inner{display:grid;grid-template-columns:1fr;gap:1.25rem;}
+  .collection-sidebar__inner > div{margin:0 !important;}
+  .collection-apply-btn{margin-top:0;}
+  .collection-toolbar{gap:.85rem;margin-bottom:1.5rem;}
+  .collection-toolbar .toolbar-sort{justify-content:space-between;width:100%;}
+  .collection-card .card-body{padding:1.25rem;}
+  .collection-card .card-media{height:19rem;}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .collection-main{padding-top:2rem;}
+  .collection-layout{gap:2.5rem;}
+  .collection-sidebar{padding:0;}
+}
+.product-main{padding-top:1.5rem;}
+@media (min-width:768px){.product-main{padding-top:2rem;}}
+@media (max-width:767px){
+  .product-main{padding-left:1rem;padding-right:1rem;padding-bottom:4rem;}
+}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-white has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="is-active" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="is-active" href="contact.html">Contact</a><a class="" href="contact.html">Inquiry</a></nav>
+</header>
+
+
+<main class="pt-10">
+<!-- Hero Section -->
+<section class="relative w-full h-[614px] flex items-center overflow-hidden bg-primary">
+<div class="absolute inset-0 opacity-40">
+<img alt="Industrial Loom" class="w-full h-full object-cover" data-alt="Close-up of a sophisticated industrial textile loom with silver metallic parts and fine white threads in a high-end factory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcgdeDEm5O-GYr4RiGmVCmyYOAcmS97mBPwE03pJs6IwAHCygXVlEBwEnRaysYayJK91WS09KrD5-4fVHN8pEVHhP3sM9OZLY6N0_c0dDyk74sIUjrXCK9ChiZ6ek3Mi5Xymvguvh3yDP2SQIA6soxknFzLuYLpOV0b849eWxwDHN2VI5eZWKR7sRRdojnJ3XycmQU7EXqjGarWN6MKbrjOwMqV28BLHv9eUsRHzJoZxSxnHzBCooVapmdkgHOCidyOv14ObNzBEg"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/60 to-transparent"></div>
+<div class="container mx-auto px-8 relative z-10">
+<div class="max-w-2xl">
+<span class="font-label text-xs uppercase tracking-[0.3em] text-on-primary-container mb-4 block">Global Textile Partnerships</span>
+<h1 class="text-5xl md:text-7xl font-headline text-white leading-tight mb-6">Contact &amp; Inquiry</h1>
+<p class="text-lg md:text-xl text-slate-300 font-light leading-relaxed">
+                        Forging long-term industrial partnerships through precision engineering and artisan craftsmanship. Discuss your large-scale textile requirements with our global manufacturing team.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Contact Info Cards -->
+<section class="container mx-auto px-8 -mt-20 relative z-20">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Headquarters -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Milano Headquarters</h3>
+<p class="text-on-surface-variant leading-relaxed font-body text-sm">Via della Spiga, 15<br/>20121 Milano MI, Italy</p>
+</div>
+<!-- Card 2: Contact -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">call</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Direct Liaison</h3>
+<p class="text-on-surface-variant font-body text-sm">+39 02 1234 5678<br/>inquiry@masterweaver.it</p>
+</div>
+<!-- Card 3: Manufacturing -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">factory</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Factory Logistics</h3>
+<p class="text-on-surface-variant font-body text-sm">Industrial Zone B, Plot 42<br/>Biella, Piedmont, Italy</p>
+</div>
+<!-- Card 4: Hours -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_30px_rgba(0,33,71,0.04)] border border-outline-variant/10">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<h3 class="font-headline text-xl text-primary mb-2">Working Hours</h3>
+<p class="text-on-surface-variant font-body text-sm">Mon — Fri: 08:00 - 18:00 CET<br/>Saturday: By Appointment</p>
+</div>
+</div>
+</section>
+<!-- Main Form & Content -->
+<section class="container mx-auto px-8 py-24">
+<div class="flex flex-col lg:flex-row gap-20">
+<!-- Left Column: Form -->
+<div class="flex-1">
+<div class="mb-12">
+<h2 class="text-4xl font-headline text-primary mb-4">Project Inquiry</h2>
+<p class="text-on-surface-variant max-w-lg">Complete the form below for bulk orders, custom manufacturing, or technical textile consultations. Our specialists respond within 24 hours.</p>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Full Name</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="e.g. Alessandro Rossi" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Company Name</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="Your Enterprise" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Email Address</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="corporate@domain.com" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Phone Number</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="+39 ..." type="tel"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Product Interest</label>
+<select class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body appearance-none">
+<option>GOTS Organic Cotton</option>
+<option>Sustainable Merino Wool</option>
+<option>Technical Recycled Synthetics</option>
+<option>Custom Jacquard Weaving</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Estimated Quantity</label>
+<input class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="e.g. 500 Meters" type="text"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Message / Specifications</label>
+<textarea class="bg-surface-container-low border-none rounded-lg p-4 focus:ring-1 focus:ring-primary/30 transition-all font-body resize-none" placeholder="Describe your project requirements or specific fabric blends..." rows="5"></textarea>
+</div>
+<div class="md:col-span-2 mt-4">
+<a class="w-full md:w-auto bg-primary text-on-primary px-12 py-4 rounded-full font-medium hover:scale-[1.02] transition-transform duration-300 flex items-center justify-center gap-3" href="contact.html" role="button">
+                                Submit Inquiry
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</form>
+</div>
+<!-- Right Column: Visuals & Side Info -->
+<div class="lg:w-1/3 flex flex-col gap-12">
+<!-- Sample Request Section -->
+<div class="bg-surface-container p-10 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label text-xs uppercase tracking-widest text-secondary font-bold">Complimentary Service</span>
+</div>
+<h3 class="font-headline text-2xl text-primary mb-4">Request Swatch Kits</h3>
+<p class="text-on-surface-variant mb-6 text-sm leading-relaxed">
+                                We provide high-fidelity fabric swatches for verified industrial partners. Experience the hand-feel, weave density, and color accuracy of our Master Weaver collections before finalizing your bulk order.
+                            </p>
+<a class="inline-flex items-center gap-2 text-primary font-bold hover:underline decoration-primary/30 transition-all" href="#">
+                                Request Catalog Kit
+                                <span class="material-symbols-outlined text-base">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Factory Visual -->
+<div class="rounded-xl overflow-hidden shadow-2xl h-[400px]">
+<img alt="Factory Floor" class="w-full h-full object-cover" data-alt="Wide shot of a clean, modern textile factory floor with rows of automated weaving machines and soft daylight coming from high windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Ob8S9ofNbmWa_45z8Sq6_dx7AjPyGyjnCCjt33EEHq0vwCj0Xbblp_pPSyb00sa3EuBZ1A-m6rR2iuYtwKwteRfTqOdpSgQZbzcaIHCPim9KrZAHFKFMY09m4GmHQS8Z_eTb8STNXh4sO-FfMRi7D9HPcVwhfl85r6Z5e9e598vRKNxjMPJzJHRENNO9D5_1tw1UQc6UYqhNDZkw8RxFIJKTswiWov2z0EFt0rtK6eA8ljGcOp6mo1X74Ob5NxJQgCsjaxSpbH4"/>
+</div>
+<!-- Bulk Quotes info -->
+<div>
+<h4 class="font-headline text-xl text-primary mb-4">Bulk Procurement</h4>
+<ul class="space-y-4">
+<li class="flex gap-4 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+                                Tiered pricing for orders exceeding 1,000 meters.
+                            </li>
+<li class="flex gap-4 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+                                Logistics support for DDP shipping worldwide.
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Map Section -->
+<section class="bg-surface-container-low py-24">
+<div class="container mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant mb-4 block">Manufacturing Hub</span>
+<h2 class="text-4xl font-headline text-primary mb-6">Our Biella Facilities</h2>
+<p class="text-on-surface-variant mb-8 leading-relaxed max-w-md">
+                            Nestled in the heart of Italy's historic textile district, our main production facility combines traditional wisdom with cutting-edge Industry 4.0 automation. We welcome scheduled visits from our architectural and fashion partners.
+                        </p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">directions_car</span>
+<div>
+<p class="font-bold text-primary">Accessibility</p>
+<p class="text-sm text-on-surface-variant">60 minutes from Milan Malpensa Airport via A4 Highway.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">event_available</span>
+<div>
+<p class="font-bold text-primary">Guided Factory Tours</p>
+<p class="text-sm text-on-surface-variant">Available for partners every Tuesday and Thursday.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-[500px] bg-surface-container-highest rounded-2xl overflow-hidden grayscale contrast-125 opacity-90 shadow-xl border-8 border-white">
+<img alt="Map Placeholder" class="w-full h-full object-cover" data-alt="Monochrome stylized map of Northern Italy showing the textile region between Milan and Turin with focused markers on the Biella manufacturing hub" data-location="Biella, Italy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAegtxBbvkLobUfAi5zlPUfOHM0RouAa9yiHCY194Ek7HB5_bhYbqiIGh0xjxjcxNArbhnun2vvKNdsQ2jwu9wSighA1pCQe1td7g2On8b4jkhZ5U8IqyUDsWEMLG1sFp2E7pHrFlm0JLnXy70tZBmpLMSkcvGp8v2B1K22KvvD4i71OZeh90_BVhRnpsogXTmMcX4zRD7Pp7Pa798PI4xufQVrIxWi7zxXBGHuRneTisRunZdpKi6_IarWQzCzlJUj_LhiXMhgiPU"/>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Preview Section -->
+<section class="container mx-auto px-8 py-24">
+<div class="max-w-3xl mx-auto">
+<h2 class="text-3xl font-headline text-primary text-center mb-16">Inquiry Essentials</h2>
+<div class="space-y-4">
+<!-- FAQ 1 -->
+<div class="group border-b border-outline-variant/30 pb-6 cursor-pointer">
+<div class="flex justify-between items-center">
+<h4 class="text-lg font-headline text-primary group-hover:text-primary-container transition-colors">What is your minimum order quantity?</h4>
+<span class="material-symbols-outlined text-primary group-hover:rotate-45 transition-transform">add</span>
+</div>
+<p class="mt-4 text-on-surface-variant font-light leading-relaxed hidden group-hover:block transition-all duration-500">
+                            Our standard MOQ for stock collections is 50 meters. For custom Jacquard or specialized blends, the MOQ typically begins at 300 meters per colorway to ensure production efficiency.
+                        </p>
+</div>
+<!-- FAQ 2 -->
+<div class="group border-b border-outline-variant/30 pb-6 pt-2 cursor-pointer">
+<div class="flex justify-between items-center">
+<h4 class="text-lg font-headline text-primary group-hover:text-primary-container transition-colors">Do you provide GOTS-certified fabrics?</h4>
+<span class="material-symbols-outlined text-primary group-hover:rotate-45 transition-transform">add</span>
+</div>
+<p class="mt-4 text-on-surface-variant font-light leading-relaxed hidden group-hover:block transition-all duration-500">
+                            Yes, sustainability is at our core. We offer a full range of GOTS, GRS, and OEKO-TEX Standard 100 certified textiles. Certificates are provided with every industrial batch shipment.
+                        </p>
+</div>
+<!-- FAQ 3 -->
+<div class="group border-b border-outline-variant/30 pb-6 pt-2 cursor-pointer">
+<div class="flex justify-between items-center">
+<h4 class="text-lg font-headline text-primary group-hover:text-primary-container transition-colors">What is the typical lead time for custom production?</h4>
+<span class="material-symbols-outlined text-primary group-hover:rotate-45 transition-transform">add</span>
+</div>
+<p class="mt-4 text-on-surface-variant font-light leading-relaxed hidden group-hover:block transition-all duration-500">
+                            Custom developments typically require 4-6 weeks for sample prototyping and 8-12 weeks for full production, depending on the complexity of the weave and fiber availability.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="container mx-auto px-8 pb-32">
+<div class="bg-primary-container rounded-[2rem] p-12 md:p-24 text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img alt="Texture Overlay" class="w-full h-full object-cover" data-alt="Extreme close-up macro texture of heavy navy blue linen fabric with visible intricate weave patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMcQwwleldbP4ZNF9WmyrD9w1qLTBLDXahRrP1qd5zuLxKsxB13SwVdM0Ppk2VofyWpKYSrMenhX7ON-E69NbT1rDcQO6ZtmgxCWSrm7sQf9O9Pp1YfuM-SXWGhD9FYC-xUAeJx3vEu_SfiWqWd-lQo0go8rb20KHWuPp9moSA_u6aiQhukx2V5eKyNHPsGy2OHPctFwNrdSYawcLH2e03kTNrW88NRRDafKhqG4LM-E_NNRZOlnxXVvHIA1vQkOnQnOc1TJ6Nlx0"/>
+</div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-headline text-white mb-8 italic">Ready to transform your vision into material reality?</h2>
+<p class="text-on-primary-container text-lg mb-12 font-light">Join over 200 global fashion houses and interior brands who trust Master Weaver for premium industrial textiles.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-10 py-4 rounded-full font-bold hover:scale-105 transition-all shadow-xl">
+                            Request a Detailed Quote
+                        </button>
+<button class="border border-on-primary-container text-white px-10 py-4 rounded-full font-bold hover:bg-white/5 transition-all">
+                            View Full Collections
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="site-footer bg-[#002147] text-white mt-20 rounded-t-[2.5rem]">
+<div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+<div class="space-y-5">
+<a class="inline-block font-serif text-2xl tracking-tight" href="index.html">Master Weaver</a>
+<p class="text-white/70 text-sm leading-7 max-w-sm">Industrial precision and artisan elegance for premium textile manufacturing demos, curated collections, sustainability storytelling, and client-ready presentations.</p>
+<a class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white transition-colors" href="contact.html">Request an inquiry <span aria-hidden="true">→</span></a>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Explore</h3>
+<ul class="space-y-3 text-sm text-white/75">
+<li><a class="hover:text-white transition-colors" href="collection.html">Collections</a></li>
+<li><a class="hover:text-white transition-colors" href="product-details.html">Product Details</a></li>
+<li><a class="hover:text-white transition-colors" href="applications.html">Applications</a></li>
+<li><a class="hover:text-white transition-colors" href="insights.html">Textile Insights</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Company</h3>
+<ul class="space-y-3 text-sm text-white/75">
+<li><a class="hover:text-white transition-colors" href="about.html">About Master Weaver</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability &amp; Standards</a></li>
+<li><a class="hover:text-white transition-colors" href="contact.html">Contact &amp; Inquiry</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Demo Newsletter</h3>
+<p class="text-sm text-white/70 leading-7 mb-4">A placeholder signup module to keep the footer visually consistent across the demo website.</p>
+<form class="flex items-center gap-2 bg-white/10 rounded-full p-2">
+<input class="flex-1 min-w-0 bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-white/50" placeholder="Email Address" type="email"/>
+<button class="shrink-0 bg-white text-[#002147] rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em]" type="button">Join</button>
+</form>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 py-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-white/55">
+<p>Demo website project • Master Weaver Textiles</p>
+<div class="flex gap-6">
+<a class="hover:text-white transition-colors" href="about.html">Brand Story</a>
+<a class="hover:text-white transition-colors" href="contact.html">Inquiry</a>
+</div>
+</div>
+</footer>
+</body></html>

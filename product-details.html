@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Details | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#e4e4cc",
+                        "inverse-on-surface": "#f2f0ee",
+                        "surface-dim": "#dbdad8",
+                        "on-tertiary-fixed": "#131f00",
+                        "surface-container": "#efeeec",
+                        "secondary": "#5e604d",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#44474e",
+                        "surface": "#faf9f7",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#182600",
+                        "surface-container-highest": "#e3e2e0",
+                        "inverse-primary": "#aec7f6",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#b6d088",
+                        "primary-fixed-dim": "#aec7f6",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#060d00",
+                        "on-tertiary-container": "#799151",
+                        "on-background": "#1b1c1b",
+                        "secondary-container": "#e1e1c9",
+                        "outline": "#74777f",
+                        "surface-variant": "#e3e2e0",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-low": "#f5f3f1",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "on-tertiary-fixed-variant": "#394d14",
+                        "on-primary-fixed": "#001b3d",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "inverse-surface": "#303130",
+                        "on-surface": "#1b1c1b",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#d2eca2",
+                        "on-secondary-fixed-variant": "#474836",
+                        "surface-container-high": "#e9e8e6",
+                        "surface-tint": "#465f88",
+                        "primary": "#000a1e",
+                        "outline-variant": "#c4c6cf",
+                        "background": "#faf9f7",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#faf9f7",
+                        "primary-container": "#002147",
+                        "on-secondary-container": "#636451",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#708ab5",
+                        "on-error-container": "#93000a"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #faf9f7; color: #1b1c1b; }
+        .serif { font-family: 'Noto Serif', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><style>
+/* Shared responsive refinements */
+img{max-width:100%;height:auto;}
+.site-mobile-panel a:last-child{margin-top:.35rem;background:#002147;color:#fff;}
+.site-mobile-panel a:last-child:hover{background:#173764;}
+@media (max-width: 1023px){
+  .site-header{padding: .85rem .85rem 0;}
+  .site-header__shell{padding:.8rem .95rem;}
+  .site-brand{font-size:1.25rem;}
+}
+[data-card-link]{cursor:pointer;}
+[data-card-link]:focus-visible{outline:2px solid #002147;outline-offset:4px;}
+.collection-main{padding-top:1.5rem;}
+@media (min-width:768px){.collection-main{padding-top:2rem;}}
+.collection-sidebar{height:auto;position:static;top:auto;}
+.collection-sidebar__inner{overflow:visible;padding-bottom:0;}
+@media (min-width:1024px){
+  .collection-sidebar{position:sticky;top:7.5rem;height:calc(100vh - 8.5rem);}
+  .collection-sidebar__inner{overflow:auto;padding-bottom:2.5rem;}
+}
+.collection-product-grid{align-items:start;}
+.collection-card .material-symbols-outlined{pointer-events:none;}
+.collection-card .view-details-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;}
+@media (max-width: 767px){
+  .collection-main{padding-left:1rem;padding-right:1rem;padding-bottom:4rem;}
+  .collection-hero{margin-bottom:2.5rem;}
+  .collection-title{font-size:2.75rem;line-height:1.04;}
+  .collection-copy{font-size:1rem;line-height:1.8;}
+  .collection-meta{justify-content:flex-start;font-size:.7rem;gap:.75rem;}
+  .collection-tabs{margin-bottom:1.5rem;}
+  .collection-tabs .tabs-row{padding:.35rem;gap:.25rem;}
+  .collection-tabs .tabs-row button{padding:.7rem 1rem;font-size:.85rem;white-space:nowrap;}
+  .collection-layout{gap:2rem;}
+  .collection-sidebar{padding:0;gap:1.25rem;}
+  .collection-sidebar .filters-title{font-size:2rem;line-height:1;}
+  .collection-sidebar .collection-search{order:-1;}
+  .collection-sidebar__inner{display:grid;grid-template-columns:1fr;gap:1.25rem;}
+  .collection-sidebar__inner > div{margin:0 !important;}
+  .collection-apply-btn{margin-top:0;}
+  .collection-toolbar{gap:.85rem;margin-bottom:1.5rem;}
+  .collection-toolbar .toolbar-sort{justify-content:space-between;width:100%;}
+  .collection-card .card-body{padding:1.25rem;}
+  .collection-card .card-media{height:19rem;}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .collection-main{padding-top:2rem;}
+  .collection-layout{gap:2.5rem;}
+  .collection-sidebar{padding:0;}
+}
+.product-main{padding-top:1.5rem;}
+@media (min-width:768px){.product-main{padding-top:2rem;}}
+@media (max-width:767px){
+  .product-main{padding-left:1rem;padding-right:1rem;padding-bottom:4rem;}
+}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface text-on-surface has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="is-active" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="is-active" href="collection.html">Collections</a><a class="" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="" href="contact.html">Inquiry</a></nav>
+</header>
+
+
+<main class="product-main pb-20 max-w-screen-2xl mx-auto px-8">
+<!-- Breadcrumb -->
+<nav class="flex items-center space-x-2 mb-12 text-sm font-label tracking-widest uppercase text-on-surface-variant/60">
+<a class="hover:text-primary transition-colors" href="collection.html">Collections</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Wool</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-semibold">Indigo 180s Superfine</span>
+</nav>
+<!-- Product Hero Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+<!-- Gallery Sidebar (Asymmetric Layout) -->
+<div class="lg:col-span-1 flex lg:flex-col space-x-4 lg:space-x-0 lg:space-y-4 order-2 lg:order-1">
+<div class="w-20 h-20 rounded-lg overflow-hidden cursor-pointer ring-2 ring-primary">
+<img alt="Texture Close-up" class="w-full h-full object-cover" data-alt="extreme close-up of navy blue fine wool textile showing intricate twill weave pattern and soft fiber texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3reiPqX7j2IuqaCDJ-NPB4HF5e3E8UvLFM64Uxh7RGdS1R9f_sRjVaCkerJlrEmBHKHrae8eS9yHWQvfrpdaAgR3-1rwPNe69TKmW2b4_rg-7yZIuTFZ9SV58GHciVwxvHcku4m440xo3vPwpLTTr7vgLsY3nyS1QxAg03gsBdJ7uaitpwsdT4-g9XxG53hMwy_zX8xWeZP0j8hW4UNEL8XzffXUMpDUQE9b5LtSFeTWJ3uoQy6ZpqBCxiivLQBdCx4Nc6vPymXg"/>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden cursor-pointer hover:opacity-70 transition-opacity">
+<img alt="Fabric Drape" class="w-full h-full object-cover" data-alt="draped navy blue fabric showing elegant folds and smooth sheen under professional studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpE6O0uwmRdJuOnkwSHOecgVTNyMNrYPkbD0akuPdKyn9bj54nU0eMFvKFfXngaVD6ps3paD5Z-w4w-6IN4iNNh63d39VBsvNd-Yz8RszGkOXSBOLbYF0I9U55a7Wy-CgJUPKvdpcYlPbEcn8xKSOartQj62exdHrSIy1rA0YlLIhuLpo5_4IJBW3l0wYpLRPGYB-fzmQOtZNvBPZDM9pa-fipQ1aGacwPk38IGGGMQY4hVLG9dxyNbM9IbVEMExPA76lWdWqkX30"/>
+</div>
+<div class="w-20 h-20 rounded-lg overflow-hidden cursor-pointer hover:opacity-70 transition-opacity">
+<img alt="Manufacturing Detail" class="w-full h-full object-cover" data-alt="industrial textile loom weaving fine blue merino wool threads in a modern clean factory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2DB9xJ1S5w5qpchHMjD8iS7Su7C4Sf9qKhDnlhRSJ98EjQ8jHTIHQedTvGF0ZqQU3tWngWdU4OB6kDKy5efqLJR4SvL8Pm031HJKW_yBjfE_NzuSItsdqaxSFHwpbVo1rJHWTRDPHAvPiGHr6xRL_yd2nsSWTqTXk66Y_vpSRiV4dIznvnZOlt-Rb7QP1PtUd10_zAa29kVQpgbtD0PwWODCybjSz0tYxicx-jQnSFCTMQsWeOmYgvgCT3xmIslbAIIK5MS_H9ok"/>
+</div>
+</div>
+<!-- Main Image -->
+<div class="lg:col-span-6 order-1 lg:order-2">
+<div class="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative group">
+<img alt="Main Product View" class="w-full h-full object-cover" data-alt="large piece of luxury navy blue merino wool fabric draped elegantly over a minimalist stand against a warm gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVX7oPMTxliPwMm3YRo0kcudDawCxLt87CouvvjrOS2CmHaeICLaO5ZwsSgk4JukWolpiO_EBBwwWutsQ2NpO6TctnYdp6fcY7T2JcM7-trTOF5sC40BAcV3KcVKFY6pQuF16ds4KrZX98oX_n9cMwoYt6fNYHk-ukoCx4Q4jymoARihSGJQ30BmlaCimt8VLIzqiEGJ3fxw3bg55i3MFAolFck_UlON9qYo93XvuGMHdsqWNdQaRqgHj5j7FJZ9PMdQ9ti653Gw4"/>
+<div class="absolute bottom-6 right-6 flex space-x-2">
+<button class="bg-surface-container-lowest/80 backdrop-blur-md p-3 rounded-full material-symbols-outlined text-primary shadow-sm hover:bg-white transition-all">zoom_in</button>
+<button class="bg-surface-container-lowest/80 backdrop-blur-md p-3 rounded-full material-symbols-outlined text-primary shadow-sm hover:bg-white transition-all">fullscreen</button>
+</div>
+</div>
+</div>
+<!-- Product Info -->
+<div class="lg:col-span-5 order-3">
+<div class="sticky top-40">
+<p class="font-label text-xs tracking-[0.2em] text-on-surface-variant uppercase mb-4">Italian Milled Luxury Wool</p>
+<h1 class="serif text-5xl text-primary font-bold leading-tight mb-6">Indigo 180s Superfine Merino</h1>
+<p class="text-lg text-on-surface-variant leading-relaxed mb-8 font-light italic">
+                        The pinnacle of textile engineering. Our 180s wool offers an unparalleled weight-to-warmth ratio, providing a silk-like handfeel with the structural integrity required for bespoke tailoring.
+                    </p>
+<!-- Color Swatches -->
+<div class="mb-10">
+<p class="font-label text-[0.7rem] tracking-widest text-on-surface-variant uppercase mb-4">Available Colorways</p>
+<div class="flex space-x-3">
+<button class="w-10 h-10 rounded-full ring-2 ring-primary ring-offset-2 bg-[#001b3d]" title="Indigo Navy"></button>
+<button class="w-10 h-10 rounded-full bg-[#474836] hover:scale-110 transition-transform" title="Slate"></button>
+<button class="w-10 h-10 rounded-full bg-[#303130] hover:scale-110 transition-transform" title="Charcoal"></button>
+</div>
+</div>
+<!-- CTA Actions -->
+<div class="flex flex-col space-y-4 mb-12">
+<a class="w-full bg-primary text-on-primary py-5 rounded-full font-label text-sm uppercase tracking-[0.2em] font-bold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center space-x-2" href="contact.html" role="button">
+<span>Request Quote</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<div class="grid grid-cols-2 gap-4">
+<button class="w-full border border-outline-variant/30 py-4 rounded-full font-label text-xs uppercase tracking-widest text-primary hover:bg-surface-container-low transition-colors flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Download Specs</span>
+</button>
+<a class="w-full border border-outline-variant/30 py-4 rounded-full font-label text-xs uppercase tracking-widest text-primary hover:bg-surface-container-low transition-colors" href="contact.html" role="button">
+                                Contact Sales
+                            </a>
+</div>
+</div>
+<!-- Badges -->
+<div class="flex items-center space-x-8 pt-8 border-t border-outline-variant/10">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 flex items-center justify-center grayscale opacity-60">
+<span class="material-symbols-outlined text-4xl">eco</span>
+</div>
+<p class="text-[0.6rem] font-bold tracking-widest uppercase mt-2">GOTS Certified</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 flex items-center justify-center grayscale opacity-60">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<p class="text-[0.6rem] font-bold tracking-widest uppercase mt-2">OEKO-TEX 100</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 flex items-center justify-center grayscale opacity-60">
+<span class="material-symbols-outlined text-4xl">factory</span>
+</div>
+<p class="text-[0.6rem] font-bold tracking-widest uppercase mt-2">Made in Italy</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Specs Table & Applications -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-20 mb-32">
+<!-- Specs -->
+<div class="lg:col-span-7 bg-surface-container-low rounded-xl p-12">
+<h3 class="serif text-3xl text-primary mb-8 font-bold">Technical Specifications</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Material</span>
+<span class="font-semibold text-primary">100% Merino Wool</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Width</span>
+<span class="font-semibold text-primary">150cm (59")</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">GSM</span>
+<span class="font-semibold text-primary">180</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Weave</span>
+<span class="font-semibold text-primary">High-Density Twill</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Color</span>
+<span class="font-semibold text-primary">Indigo Navy</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Durability</span>
+<span class="font-semibold text-primary">High Martindale</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Care</span>
+<span class="font-semibold text-primary italic">Dry Clean Only</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Grade</span>
+<span class="font-semibold text-primary">Super 180s</span>
+</div>
+</div>
+<div class="mt-12 bg-surface-container-lowest rounded-xl p-8 flex items-center justify-between group cursor-pointer hover:shadow-lg transition-all border border-transparent hover:border-primary/5">
+<div class="flex items-center space-x-6">
+<div class="w-14 h-14 bg-error-container/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-3xl">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-bold text-primary">Technical Data Sheet</p>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">PDF • 2.4 MB</p>
+</div>
+</div>
+<button class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">download</button>
+</div>
+</div>
+<!-- Applications -->
+<div class="lg:col-span-5 flex flex-col justify-center">
+<h3 class="serif text-3xl text-primary mb-8 font-bold">Recommended Applications</h3>
+<div class="space-y-6">
+<div class="group relative h-32 rounded-xl overflow-hidden cursor-default">
+<img alt="Bespoke Suit" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-110 group-hover:grayscale-0 transition-all duration-700" data-alt="a tailored bespoke navy blue suit hanging on a wooden hanger against a clean white wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT1Pe75pwMddQ2FcS_8odGiDKm-H5mOIgxwuBmqRAMuZ-JONvDgYYe84TZYMVmRa8tmwT7whS7NRfxQTBf2mqJEpEdrljGJ5K0-kgBlhzkFw0ENSdOAaAXKJIGCI0l94zkEP6FzZWSl2sDlcZqPMf1OFA2J7uYZ0BjJr4kAx2MnxFdRDWaaazins7daVhkLWgPkoBsBOoQIOqmMrMPVgBcjGu6RgFddowhue6V02oIF61GSRidb28vSidsov5u_UKrDLUI5W2tnxY"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center px-8">
+<div>
+<h4 class="text-white serif text-xl font-bold italic">Bespoke Tailoring</h4>
+<p class="text-white/70 text-sm font-label uppercase tracking-widest">Precision suits &amp; outerwear</p>
+</div>
+</div>
+</div>
+<div class="group relative h-32 rounded-xl overflow-hidden cursor-default">
+<img alt="Interior Application" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-110 group-hover:grayscale-0 transition-all duration-700" data-alt="modern luxury interior with navy wool upholstered furniture and minimalist design accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDepX9C4rNf_KpCjOrFltXI_B-KsxV36SOOrIP-vjLYO8RsfhxeNvJByzYMkiXb1N7l-SX8A3xrv4egdT_8IsPH_jMuUXy8FE8AIQvmbbHBnZx_f2w7fP0z3SkPxea21PGmWPI5hyDUeX15DeyxJoKJ0U98yggh9mpdy8nxSZZ52n0mcpJaH4jcWIjanNJsHhxktqLm9Ai6pIIVzfymAffHRvhimJKcj58Za0453lBpojAVCOy6HGcQMI8QUIpqbDKmOVrNB7fC-lk"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center px-8">
+<div>
+<h4 class="text-white serif text-xl font-bold italic">Luxury Interiors</h4>
+<p class="text-white/70 text-sm font-label uppercase tracking-widest">High-end upholstery &amp; drapes</p>
+</div>
+</div>
+</div>
+<div class="group relative h-32 rounded-xl overflow-hidden cursor-default">
+<img alt="Home Textiles" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-110 group-hover:grayscale-0 transition-all duration-700" data-alt="soft navy blue wool throw blanket neatly folded on a designer chair in a warm bedroom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPOeDooxmacoUcElgLkMOkWajy23qlHOPugHOhzyQy83tfqzIzkhO765VgYKp0RG-ZSdd79KsK9Vl-tpGdGJBFrfEcx5Gd8aNVKo_k8nqcdr1QaZ04fX4F2JjttDv_V_UCqoxj0QNDUXcIFU9Di_d_c38jVBYTXJZ49fxMRMnUM09A_3cAdc-zMaoayxaBmO_znCszGwSn-SbxVShzzzf7a_EHWYWwWtSZWXrS_uvqXjojPumco5O5p92hs4LOlAUGjVBHj0uAC9A"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center px-8">
+<div>
+<h4 class="text-white serif text-xl font-bold italic">Home Textiles</h4>
+<p class="text-white/70 text-sm font-label uppercase tracking-widest">Throws &amp; refined accessories</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Fabrics Carousel -->
+<section class="mb-32">
+<div class="flex justify-between items-end mb-12">
+<div>
+<p class="font-label text-xs tracking-widest text-on-surface-variant uppercase mb-4">You may also like</p>
+<h3 class="serif text-4xl text-primary font-bold">Related Premium Wools</h3>
+</div>
+<div class="flex space-x-4">
+<button class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Related Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-6 bg-surface-container">
+<img alt="Fabric 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="swatch of charcoal gray herringbone wool fabric with visible texture and subtle weave details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLq46TqBfs7TFQ6FtB5kjBukvuTJCPtSJCkHxbC7xi0TA5ikXFvcRsvynXM7n4n2n41iJCggALRnRlw6GfaFZJL-iiLlW41tQ3EmKX2OnGdi2CePiZv5p5WCL4RQJgO8qEQBr-nM0dM9raQAj-6CLYJezw6KxtbQ1ZBTBSrIUSjchZ7yD3saRgzLq5vdUvGJdjzKdIPTN0i9F7vZy6FHTb2A_T22eaYF11uN5VLOg3k2rn_dl5LBwwNou_2mxVZAx7jNjtA-WOTLc"/>
+</div>
+<p class="font-label text-[0.6rem] tracking-widest text-on-surface-variant uppercase mb-2">Heritage Collection</p>
+<h4 class="serif text-lg font-bold text-primary group-hover:underline decoration-1 underline-offset-4">Charcoal Herringbone 160s</h4>
+</div>
+<!-- Related Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-6 bg-surface-container">
+<img alt="Fabric 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="rich burgundy wool cashmere blend textile showcasing a soft brushed surface and elegant sheen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBflK70uUrKw3W7X3qpLi1_gdE5Cqri5UUSiBeAji7FH69QD0GhItkIZ5R3AK1zuFgNnQjPAloo1h2d2YhFw-tq0OcA6_bSdBAQ40gammxJ1ML2OFJdrdzyzdY-hN7GqXYi0zgVPDPRSXbm_HI2OK7_O0LCARyliKGjnjTV8jViGzPYP3iSELWFWrRiiS_2yWAynmJjGmM-zl8N_nJLEFNstT7ILYUJ5vD4tsxkmQkLWMH970yYkc43AUar0c_ck3qZCbIymUL2xqM"/>
+</div>
+<p class="font-label text-[0.6rem] tracking-widest text-on-surface-variant uppercase mb-2">Artisan Mill</p>
+<h4 class="serif text-lg font-bold text-primary group-hover:underline decoration-1 underline-offset-4">Burgundy Cashmere Blend</h4>
+</div>
+<!-- Related Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-6 bg-surface-container">
+<img alt="Fabric 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="light oatmeal colored textured wool fabric with organic fibers and rustic industrial aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdFIwoaapxmAVO3yIwkoLerKQryGbNVpCsDvVv7yQ-5qd3_mT4SZgshwg304aa2Gfk7GHDXK8vlZIyDKqrdSb1WYNq0As-DdJ77Cc3zRzkMJBAMjyJCegnPGBVBAfIq095qh1-4lXBJJCur2Eeqxdrqs6NdHKXdD79NNltnU798wlJOh1HAZLH8FSqO11eSfW2vYmQRR37CjTPvoEyr0mRVFC92Zvqg-fr9gL3QX03kB7hGq65Te29cvb-Ld-zy9-gIs-R9_PBJSw"/>
+</div>
+<p class="font-label text-[0.6rem] tracking-widest text-on-surface-variant uppercase mb-2">Sustainability Series</p>
+<h4 class="serif text-lg font-bold text-primary group-hover:underline decoration-1 underline-offset-4">Organic Oatmeal Flannel</h4>
+</div>
+<!-- Related Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-6 bg-surface-container">
+<img alt="Fabric 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="deep slate blue wool gabardine fabric showing a sharp diagonal weave and crisp handfeel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjlNzLFBCHjIWYcpe-O4teM7_Fs08B7YjtSeBK38EboVt4-NJQjw0WFvD7-M-TZnSqtnPbbf4OlGKI3NVM3jsU6DQbbzDghjzMMw9kmgYr4AMiM5cDvZ-GRoVYT2J8t1FAINHL5fTTw4fJhVoCaSGNPKh10CzNvDupKm88p7OiqkJ7o1L4I-Yd1iWsiWBxRtgJVs7JWB7Ii7NUdlSWLyqO7mznur-Mfdkd2C6BN3a-c5l0OE_vCcVDLYypTQe-xSvAjkLDW9IvW7A"/>
+</div>
+<p class="font-label text-[0.6rem] tracking-widest text-on-surface-variant uppercase mb-2">Italian Milled</p>
+<h4 class="serif text-lg font-bold text-primary group-hover:underline decoration-1 underline-offset-4">Slate Blue Gabardine</h4>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Inquiry Panel -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 w-[90%] max-w-4xl bg-white/90 backdrop-blur-xl border border-outline-variant/20 rounded-full px-8 py-4 shadow-2xl flex items-center justify-between hidden lg:flex">
+<div class="flex items-center space-x-6">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Product Small" class="w-full h-full object-cover" data-alt="tiny swatch thumbnail of navy merino wool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYvWnw0CwIKuTBv-aw33dbb-7zyHPxpOvsetI6jz-kppTZFnAgWlfbSbs6xxUWxLwlK1cwmeyX-Ze5SVzEDJLMHjxorkRNDMKAljIEFsXGfIhu6ucfQM5n37dAGeAZvwK-MuRDpX8gwmJso7DBMbET5HFuaAH9bXrxKNqhNJz3hzZHcud-Gy4z8z6Jeg_yN9fAcEwUbO_IxvHx72zY4B4w8WyOn0Z4aDHkmPBilH1NHfvzVPoYHtlepmjKDwbqwu2R-o9oDoGB1xQ"/>
+</div>
+<div>
+<p class="serif text-sm font-bold text-primary">Indigo 180s Superfine</p>
+<p class="text-[0.65rem] font-label uppercase tracking-widest text-on-surface-variant">In Stock • Priority Shipping</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-xs font-label uppercase tracking-widest text-primary hover:opacity-70 transition-opacity">Request Swatch</button>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<a class="bg-primary text-on-primary px-8 py-3 rounded-full font-label text-[0.7rem] uppercase tracking-widest font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20" href="contact.html" role="button">Quick Inquiry</a>
+</div>
+</div>
+<!-- Footer -->
+<footer class="site-footer bg-[#002147] text-white mt-20 rounded-t-[2.5rem]">
+<div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+<div class="space-y-5">
+<a class="inline-block font-serif text-2xl tracking-tight" href="index.html">Master Weaver</a>
+<p class="text-white/70 text-sm leading-7 max-w-sm">Industrial precision and artisan elegance for premium textile manufacturing demos, curated collections, sustainability storytelling, and client-ready presentations.</p>
+<a class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white transition-colors" href="contact.html">Request an inquiry <span aria-hidden="true">→</span></a>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Explore</h3>
+<ul class="space-y-3 text-sm text-white/75">
+<li><a class="hover:text-white transition-colors" href="collection.html">Collections</a></li>
+<li><a class="hover:text-white transition-colors" href="product-details.html">Product Details</a></li>
+<li><a class="hover:text-white transition-colors" href="applications.html">Applications</a></li>
+<li><a class="hover:text-white transition-colors" href="insights.html">Textile Insights</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Company</h3>
+<ul class="space-y-3 text-sm text-white/75">
+<li><a class="hover:text-white transition-colors" href="about.html">About Master Weaver</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability &amp; Standards</a></li>
+<li><a class="hover:text-white transition-colors" href="contact.html">Contact &amp; Inquiry</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Demo Newsletter</h3>
+<p class="text-sm text-white/70 leading-7 mb-4">A placeholder signup module to keep the footer visually consistent across the demo website.</p>
+<form class="flex items-center gap-2 bg-white/10 rounded-full p-2">
+<input class="flex-1 min-w-0 bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-white/50" placeholder="Email Address" type="email"/>
+<button class="shrink-0 bg-white text-[#002147] rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em]" type="button">Join</button>
+</form>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 py-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-white/55">
+<p>Demo website project • Master Weaver Textiles</p>
+<div class="flex gap-6">
+<a class="hover:text-white transition-colors" href="about.html">Brand Story</a>
+<a class="hover:text-white transition-colors" href="contact.html">Inquiry</a>
+</div>
+</div>
+</footer>
+</body></html>

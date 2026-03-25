@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Applications | Master Weaver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#d2eca2",
+              "secondary-fixed": "#e4e4cc",
+              "surface-container": "#efeeec",
+              "surface-container-low": "#f5f3f1",
+              "inverse-primary": "#aec7f6",
+              "secondary-fixed-dim": "#c8c8b0",
+              "surface-tint": "#465f88",
+              "outline-variant": "#c4c6cf",
+              "on-tertiary-fixed-variant": "#394d14",
+              "error-container": "#ffdad6",
+              "on-secondary-fixed": "#1b1d0e",
+              "tertiary-container": "#182600",
+              "surface-variant": "#e3e2e0",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#799151",
+              "inverse-on-surface": "#f2f0ee",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#dbdad8",
+              "on-primary-container": "#708ab5",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#aec7f6",
+              "on-surface": "#1b1c1b",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#d6e3ff",
+              "error": "#ba1a1a",
+              "tertiary": "#060d00",
+              "surface-container-highest": "#e3e2e0",
+              "surface-bright": "#faf9f7",
+              "on-primary-fixed": "#001b3d",
+              "outline": "#74777f",
+              "surface": "#faf9f7",
+              "on-surface-variant": "#44474e",
+              "on-secondary-fixed-variant": "#474836",
+              "inverse-surface": "#303130",
+              "on-tertiary-fixed": "#131f00",
+              "primary-container": "#002147",
+              "on-secondary-container": "#636451",
+              "secondary": "#5e604d",
+              "surface-container-high": "#e9e8e6",
+              "tertiary-fixed-dim": "#b6d088",
+              "primary": "#000a1e",
+              "secondary-container": "#e1e1c9",
+              "on-error": "#ffffff",
+              "on-background": "#1b1c1b",
+              "on-primary-fixed-variant": "#2d476f",
+              "background": "#faf9f7"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .textile-gradient {
+        background: linear-gradient(135deg, #000a1e 0%, #002147 100%);
+      }
+    </style>
+<style>
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+.site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:1rem 1rem 0;}
+.site-header__shell{max-width:1280px;margin:0 auto;background:rgba(250,249,247,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:9999px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-brand{font-family:"Noto Serif",serif;color:#002147;font-size:1.45rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap;}
+.site-nav{display:none;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.site-nav a{font-family:Manrope,sans-serif;font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;color:rgba(0,33,71,.62);transition:.25s ease;color .25s;}
+.site-nav a:hover,.site-nav a.is-active{color:#002147;}
+.site-nav a.is-active{font-weight:700;}
+.site-header__actions{display:flex;align-items:center;gap:.75rem;}
+.site-cta{display:none;background:#002147;color:#fff;border-radius:9999px;padding:.9rem 1.1rem;font-family:Manrope,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.22em;transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease;}
+.site-cta:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 24px rgba(0,33,71,.15);background:#173764;}
+.site-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:#002147;color:#fff;}
+.site-mobile-panel{display:none;max-width:1280px;margin:.75rem auto 0;background:rgba(250,249,247,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,33,71,.08);border-radius:1.5rem;padding:1rem;}
+.site-mobile-panel.open{display:block;}
+.site-mobile-panel a{display:block;padding:.9rem 1rem;border-radius:1rem;font-family:Manrope,sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#002147;}
+.site-mobile-panel a:hover,.site-mobile-panel a.is-active{background:rgba(0,33,71,.06);}
+body.has-global-header{padding-top:6.25rem;}
+@media (min-width: 1024px){.site-nav{display:flex;}.site-cta{display:inline-flex;}.site-menu-btn,.site-mobile-panel{display:none!important;}.site-header{padding-top:1.25rem;}body.has-global-header{padding-top:7rem;}}
+</style><style>
+/* Shared responsive refinements */
+img{max-width:100%;height:auto;}
+.site-mobile-panel a:last-child{margin-top:.35rem;background:#002147;color:#fff;}
+.site-mobile-panel a:last-child:hover{background:#173764;}
+@media (max-width: 1023px){
+  .site-header{padding: .85rem .85rem 0;}
+  .site-header__shell{padding:.8rem .95rem;}
+  .site-brand{font-size:1.25rem;}
+}
+[data-card-link]{cursor:pointer;}
+[data-card-link]:focus-visible{outline:2px solid #002147;outline-offset:4px;}
+.collection-main{padding-top:1.5rem;}
+@media (min-width:768px){.collection-main{padding-top:2rem;}}
+.collection-sidebar{height:auto;position:static;top:auto;}
+.collection-sidebar__inner{overflow:visible;padding-bottom:0;}
+@media (min-width:1024px){
+  .collection-sidebar{position:sticky;top:7.5rem;height:calc(100vh - 8.5rem);}
+  .collection-sidebar__inner{overflow:auto;padding-bottom:2.5rem;}
+}
+.collection-product-grid{align-items:start;}
+.collection-card .material-symbols-outlined{pointer-events:none;}
+.collection-card .view-details-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;}
+@media (max-width: 767px){
+  .collection-main{padding-left:1rem;padding-right:1rem;padding-bottom:4rem;}
+  .collection-hero{margin-bottom:2.5rem;}
+  .collection-title{font-size:2.75rem;line-height:1.04;}
+  .collection-copy{font-size:1rem;line-height:1.8;}
+  .collection-meta{justify-content:flex-start;font-size:.7rem;gap:.75rem;}
+  .collection-tabs{margin-bottom:1.5rem;}
+  .collection-tabs .tabs-row{padding:.35rem;gap:.25rem;}
+  .collection-tabs .tabs-row button{padding:.7rem 1rem;font-size:.85rem;white-space:nowrap;}
+  .collection-layout{gap:2rem;}
+  .collection-sidebar{padding:0;gap:1.25rem;}
+  .collection-sidebar .filters-title{font-size:2rem;line-height:1;}
+  .collection-sidebar .collection-search{order:-1;}
+  .collection-sidebar__inner{display:grid;grid-template-columns:1fr;gap:1.25rem;}
+  .collection-sidebar__inner > div{margin:0 !important;}
+  .collection-apply-btn{margin-top:0;}
+  .collection-toolbar{gap:.85rem;margin-bottom:1.5rem;}
+  .collection-toolbar .toolbar-sort{justify-content:space-between;width:100%;}
+  .collection-card .card-body{padding:1.25rem;}
+  .collection-card .card-media{height:19rem;}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .collection-main{padding-top:2rem;}
+  .collection-layout{gap:2.5rem;}
+  .collection-sidebar{padding:0;}
+}
+.product-main{padding-top:1.5rem;}
+@media (min-width:768px){.product-main{padding-top:2rem;}}
+@media (max-width:767px){
+  .product-main{padding-left:1rem;padding-right:1rem;padding-bottom:4rem;}
+}
+</style><script defer="" src="assets/site.js"></script></head>
+<body class="bg-surface font-body text-on-surface has-global-header">
+<header class="site-header">
+<div class="site-header__shell">
+<a class="site-brand" href="index.html">Master Weaver</a>
+<nav class="site-nav"><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="is-active" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a></nav>
+<div class="site-header__actions">
+<a class="site-cta" href="contact.html">Request Inquiry</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="site-menu-btn material-symbols-outlined" data-mobile-menu-button="" type="button">menu</button>
+</div>
+</div>
+<nav class="site-mobile-panel" data-mobile-menu=""><a class="" href="index.html">Home</a><a class="" href="collection.html">Collections</a><a class="is-active" href="applications.html">Applications</a><a class="" href="sustainability.html">Sustainability</a><a class="" href="about.html">About</a><a class="" href="insights.html">Insights</a><a class="" href="contact.html">Contact</a><a class="" href="contact.html">Inquiry</a></nav>
+</header>
+<main class="pt-10"><!-- Page Header --><!-- Intro Section --><section class="py-24 px-12 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7">
+<h2 class="font-headline text-4xl md:text-5xl text-primary leading-tight mb-8">Engineered for Performance, <br/><span class="italic font-normal">Crafted for Excellence</span></h2>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-2xl">
+                    At Master Weaver, we bridge the gap between high-precision industrial engineering and the timeless art of textile weaving. Our solutions are designed to meet the rigorous demands of global industries while maintaining an uncompromising commitment to aesthetic beauty and tactile luxury.
+                </p>
+</div>
+<div class="md:col-span-5 bg-surface-container-low p-12 rounded-xl border-l-4 border-primary">
+<p class="font-headline italic text-xl text-primary-container leading-relaxed">
+                    "We don't just manufacture fabric; we weave the structural foundation of modern living across six core sectors."
+                </p>
+</div>
+</div>
+</section><!-- Industry Bento Grid --><section class="bg-surface-container py-24 px-6 md:px-12">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Fashion & Apparel -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Fashion" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="high-fashion model wearing a textured wool coat standing in a minimalist concrete architectural space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXuDdmpipQmYsZuEiDm68RmdbNzNLdqvFdu2A-DnVi1MWEZTQncpUlqkGeQwCsYdGSzl2bbgpaoqQUuuMz1-KK6BWGJa3EUNhJZwoI6Jsh2nfIRt6RsM7WBR9JFT0VX0CfGeAZWUbZKc7LzBS5dl33MiUyKdbTjcwmKk4O3XICjo5kciaaQBm3Pl3zyg98qKsq6yIFTv8JcE69CzrTbBVHBfQt8R8Vn1ZluqqQnCT17eO5IqCJ5rTgUpnrfM_uskWLr8D_WhYagIo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Fashion &amp; Apparel</h3>
+<p class="font-body text-sm opacity-90 mb-6">Innovative textiles for high-performance activewear and luxury couture.</p>
+<a class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors" href="product-details.html">Explore Solutions</a>
+</div>
+</div>
+<!-- Home Furnishing -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Home Furnishing" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="modern living room featuring heavy linen curtains and a textured upholstery sofa in neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChvdGB33Jmn2ZtRwFB_aH6FjDZpeNW6kjU4dMl8MnPn--S1alZj3bPmWBwp6yfO4aFIsijv_XwefPPAiIGdCoY2oeKk47L3thU9NayowQcyFxgxXD1Y3RQVma1ejyVILRL1aoR5hY9NP6g8CGmTJsMe0liW34Ng0cN1vK9fz_Fdn9fcdXO6LLO5ZrtMdMRue72m1S5BQss4tlLa9huCnhgkNDklnA1E5HKpop3xzHl3hp55hR11kKjn_yTDZr6XMzajDzLiZ394Sk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Home Furnishing</h3>
+<p class="font-body text-sm opacity-90 mb-6">Sustainable upholstery and decorative fabrics that redefine domestic comfort.</p>
+<a class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors" href="product-details.html">Explore Solutions</a>
+</div>
+</div>
+<!-- Hospitality -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Hospitality" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="luxury hotel suite with crisp white bed linens and elegant drapery in a sunlit room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEJ7snMCQsiE5he__gaX3d0RCvODXSdKKKQBtS3n9cuvqbsiIMxwm5tmmqw-JxV9l8J4BOq6YbyG1mDYSXJOX1PJ2bOLZmzJCsox9NCpw0IK5Y8MtiyICpTb5vsqrXbLMOKYcTDteNJWM3ZgyRpuS22DZkGaarOQNURUVKGdxtlXZiETLDn2lP9Tn0ZpKOsY3-P3sUjSeKchFycAWGbCZDJam5_R6e-gBSbrjLJLONpK_4FbSJmkVDje181xcCcyebKW1I3t3FMqA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Hospitality</h3>
+<p class="font-body text-sm opacity-90 mb-6">Bespoke linens and flame-retardant textiles for premium global hotel chains.</p>
+<a class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors" href="product-details.html">Explore Solutions</a>
+</div>
+</div>
+<!-- Healthcare -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Healthcare" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="close-up of medical grade antimicrobial textile fibers with a clinical clean aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb69OrIJedLfAey7k1JktmGXmi65VrmuVY5nyauBqiJhRxUtApJ1fE2bgzPGgqH7ZQAcp6xwklLcD33p1nOhzCnweHj4soKb9SzsaFxijINJPJ3hM17dfonenIMpxpyol6xgRxWoUVatNz9il-UCyzsVlmk6oZseXVIxcKLT5vbrrvBUJHgytocS4UpS9--qv2YWlTIowSsOBCzvZWqERP4KizEk9tfWqeHb0Q2imX-z6dwJzmGLH_Fp1_GxerZMkL6Uflf0yq_rI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Healthcare</h3>
+<p class="font-body text-sm opacity-90 mb-6">Antimicrobial and high-sterility fabrics designed for modern clinical environments.</p>
+<a class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors" href="product-details.html">Explore Solutions</a>
+</div>
+</div>
+<!-- Automotive -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Automotive" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="interior of a luxury vehicle showing high-tenacity seat upholstery and technical fabric trim" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_LXCv_4JujzduronYoi_bND9uZrSLPrdkOtyx_RB-72QGP9OtEb_nuVZVreNnNleusCh9oiGJS2GFHOzgreF18XWYP5OIVPtWJGxLWJecwyuxMUuzKfV4coYKXyOTM5AC9pImLl7uX_enjvc8FNLfqzPvbxQZCv78CqPVFUIFxwc5wBRAddpkyNL_HUGSVk8myaocZuu62OAi0RnU3tCVX1f3N9OYus2VV1q4te2FSeKIvC1t3UbR26TuHHBBy-AJ-yUsDPcyafY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Automotive</h3>
+<p class="font-body text-sm opacity-90 mb-6">High-tenacity technical textiles for car interiors, safety belts, and acoustic panels.</p>
+<a class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors" href="product-details.html">Explore Solutions</a>
+</div>
+</div>
+<!-- Industrial Manufacturing -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,33,71,0.04)] transition-transform duration-500 hover:-translate-y-2 h-[500px]">
+<img alt="Industrial" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="industrial filtration fabric mesh being processed in a modern clean factory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyb8vXmuHqEn6-WZ2zrXYjGRE5PpYBHV4TfHd9MdeC8_LENET7ilyphzidmmKp_IKvt-sBvUYl0KZs8WsU4qaOTh7uffUN30HJg1AXLVzF15v919NROA70j37wf2wF1-bs1jFMioWFl6VZQvzdYUQHWB3VK_Vff_ajWRJYpBEFvsTmZGm1Rca5XCHAQhv0rgyZ5oziWl5IPO5oFbBvsdt5RAgxY3e6THiM_H9kISg3V6yb4rGbKX_s75qLD3C6jWlUbgJDFHOcxKY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-on-primary">
+<h3 class="font-headline text-2xl mb-3">Industrial</h3>
+<p class="font-body text-sm opacity-90 mb-6">Reinforced textiles for filtration, insulation, and heavy-duty manufacturing tasks.</p>
+<a class="bg-surface-container-lowest text-primary px-6 py-2 rounded-full font-label text-xs tracking-wider uppercase font-bold hover:bg-primary hover:text-on-primary transition-colors" href="product-details.html">Explore Solutions</a>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Alternating Content 1: Automotive --><section class="py-32 px-12 overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="relative">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-surface-container-low rounded-full -z-10"></div>
+<img alt="Automotive Textiles" class="rounded-xl shadow-2xl" data-alt="detail view of a carbon-fiber weave pattern and technical textile integration in a high-performance sports car" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9ySG3Vnv3zwslSHjISKOXq3d0pNsU6qRF50W_hQEbshxa8HXDVqL_Blr5X_Dl4R4_ESjwOTmB2ETJjdBaWNm_QSOII1aWMpLdPO7hl7zgegRWT2mHYjJb-AbrM5OOSAvsAr_ovJFllMv6hQWCuiQ2aZBnnOOvYYVnr7HNsYW1TwrPFTBJ-kib_rct0ulUPDCcatnLjMmJhAvT_UV5loKFobxMA4bk-BGXopnQrnI5XcznjNfF2U2xp7DljngSeWLpHTS_83436Ac"/>
+</div>
+<div class="space-y-8">
+<span class="font-label text-xs tracking-[0.2em] uppercase text-secondary">Advanced Engineering</span>
+<h2 class="font-headline text-5xl text-primary font-bold">Automotive Excellence</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                    Our high-tenacity fabrics are engineered for the extreme conditions of the automotive world. From flame-retardant seating materials to high-impact acoustic dampening, Master Weaver provides the structural integrity that global manufacturers trust.
+                </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Unparalleled abrasion resistance</span>
+</li>
+<li class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Integrated fire-safety certifications</span>
+</li>
+<li class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Eco-synthetic sustainable blends</span>
+</li>
+</ul>
+</div>
+</div>
+</section><!-- Alternating Content 2: Hospitality --><section class="py-32 px-12 bg-surface-container-low">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="order-2 md:order-1 space-y-8">
+<span class="font-label text-xs tracking-[0.2em] uppercase text-secondary">Artisan Craft</span>
+<h2 class="font-headline text-5xl text-primary font-bold">Hospitality &amp; Design</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                    Elevate the guest experience with textiles that speak of luxury and comfort. Our hospitality range combines the soft hand-feel of fine silk with the industrial-grade durability required for high-traffic environments.
+                </p>
+<div class="flex gap-4 pt-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl flex-1 text-center">
+<div class="font-headline text-3xl text-primary font-bold">1000+</div>
+<div class="text-xs font-label uppercase text-secondary mt-1">Luxury Hotels</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex-1 text-center">
+<div class="font-headline text-3xl text-primary font-bold">Grade A</div>
+<div class="text-xs font-label uppercase text-secondary mt-1">Quality Audit</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 relative">
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-surface-container-high rounded-full -z-10"></div>
+<img alt="Hospitality Textiles" class="rounded-xl shadow-2xl" data-alt="soft warm lighting over a stack of high-quality white hotel towels and folded linens on a wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaOAiP22fOazT-UDjbOb2DCgmRpdyscKH9UukxbIhBcFOmd1jJ0t35DN8abmOFQAqTLpcmT6h1xkn8AgX4lqNQfNUtEclDbwftOfrV9FEkTWsPs9ba7YSRo_LYBplleCKUUs9x40dmj3du63vVeYE5ibb5DUINNjo1Nrb9aJqMo_9jYC95e-b5QnJKZ9cfGzyi86WVnKPzrB6cgQWcaJK_TvnnWGudbMUgrx3IzXTeAJszTPVQfYpVI_n2Q9k8gOjgDHSjAlWUngE"/>
+</div>
+</div>
+</section><!-- Features Row --><section class="py-24 px-12 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+<div class="text-center group">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<h4 class="font-headline text-xl mb-2 text-primary">Durability</h4>
+<p class="text-on-surface-variant text-sm">Engineered to withstand the test of time and extreme use.</p>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl">palette</span>
+</div>
+<h4 class="font-headline text-xl mb-2 text-primary">Design Variety</h4>
+<p class="text-on-surface-variant text-sm">Limitless patterns, textures, and color-matching capabilities.</p>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl">precision_manufacturing</span>
+</div>
+<h4 class="font-headline text-xl mb-2 text-primary">Custom Manufacturing</h4>
+<p class="text-on-surface-variant text-sm">Tailored weaving protocols for your specific industrial needs.</p>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl">eco</span>
+</div>
+<h4 class="font-headline text-xl mb-2 text-primary">Eco-Friendly</h4>
+<p class="text-on-surface-variant text-sm">Certified sustainable sourcing and low-impact production.</p>
+</div>
+</div>
+</div>
+</section><!-- Testimonial Quote --><section class="py-24 textile-gradient relative overflow-hidden">
+<div class="absolute top-0 right-0 p-12 opacity-10">
+<span class="material-symbols-outlined text-[200px] text-on-primary" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+</div>
+<div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+<blockquote class="font-headline text-3xl md:text-5xl text-on-primary italic leading-tight mb-12">
+                "Master Weaver's technical precision has transformed our product line. They provide more than just fabric; they provide structural innovation."
+            </blockquote>
+<cite class="not-italic font-label uppercase tracking-widest text-on-primary/60 text-sm">— Chief Design Officer, AeroLux Automotive</cite>
+</div>
+</section><!-- CTA Banner --><section class="py-24 px-6 md:px-12 bg-surface">
+<div class="max-w-7xl mx-auto bg-surface-container-high rounded-[2rem] p-12 md:p-24 flex flex-col md:flex-row items-center justify-between gap-12 relative overflow-hidden">
+<div class="absolute inset-0 opacity-5 pointer-events-none">
+<div class="grid grid-cols-12 h-full w-full">
+<div class="border-r border-primary col-span-1"></div><div class="border-r border-primary col-span-1"></div><div class="border-r border-primary col-span-1"></div><div class="border-r border-primary col-span-1"></div>
+</div>
+</div>
+<div class="text-center md:text-left z-10">
+<h2 class="font-headline text-4xl md:text-5xl text-primary font-bold mb-4">Consult with Our <br/>Textile Engineers</h2>
+<p class="text-on-surface-variant text-lg">Discuss your technical specifications with our expert team.</p>
+</div>
+<div class="z-10">
+<a class="bg-primary text-on-primary px-12 py-5 rounded-full font-label text-sm tracking-widest uppercase font-bold hover:bg-primary-container transition-all hover:scale-105 shadow-xl" href="contact.html" role="button">
+                    Request Quote
+                </a>
+</div>
+</div>
+</section><!-- Footer (Shared Component) --></main>
+<footer class="site-footer bg-[#002147] text-white mt-20 rounded-t-[2.5rem]">
+<div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+<div class="space-y-5">
+<a class="inline-block font-serif text-2xl tracking-tight" href="index.html">Master Weaver</a>
+<p class="text-white/70 text-sm leading-7 max-w-sm">Industrial precision and artisan elegance for premium textile manufacturing demos, curated collections, sustainability storytelling, and client-ready presentations.</p>
+<a class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white transition-colors" href="contact.html">Request an inquiry <span aria-hidden="true">→</span></a>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Explore</h3>
+<ul class="space-y-3 text-sm text-white/75">
+<li><a class="hover:text-white transition-colors" href="collection.html">Collections</a></li>
+<li><a class="hover:text-white transition-colors" href="product-details.html">Product Details</a></li>
+<li><a class="hover:text-white transition-colors" href="applications.html">Applications</a></li>
+<li><a class="hover:text-white transition-colors" href="insights.html">Textile Insights</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Company</h3>
+<ul class="space-y-3 text-sm text-white/75">
+<li><a class="hover:text-white transition-colors" href="about.html">About Master Weaver</a></li>
+<li><a class="hover:text-white transition-colors" href="sustainability.html">Sustainability &amp; Standards</a></li>
+<li><a class="hover:text-white transition-colors" href="contact.html">Contact &amp; Inquiry</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-sm uppercase tracking-[0.25em] text-white/60 mb-5">Demo Newsletter</h3>
+<p class="text-sm text-white/70 leading-7 mb-4">A placeholder signup module to keep the footer visually consistent across the demo website.</p>
+<form class="flex items-center gap-2 bg-white/10 rounded-full p-2">
+<input class="flex-1 min-w-0 bg-transparent border-none focus:ring-0 text-sm text-white placeholder:text-white/50" placeholder="Email Address" type="email"/>
+<button class="shrink-0 bg-white text-[#002147] rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em]" type="button">Join</button>
+</form>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-12 py-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-white/55">
+<p>Demo website project • Master Weaver Textiles</p>
+<div class="flex gap-6">
+<a class="hover:text-white transition-colors" href="about.html">Brand Story</a>
+<a class="hover:text-white transition-colors" href="contact.html">Inquiry</a>
+</div>
+</div>
+</footer>
+</body></html>
